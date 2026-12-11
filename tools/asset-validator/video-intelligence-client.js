@@ -178,7 +178,7 @@
             const analysisPrompt = this.buildComprehensivePrompt(serverData);
 
             // Get AI model configuration
-            const modelId = options.modelId || window.AIModels?.getGeminiModelId('pro') || 'gemini-3-pro-preview';
+            const modelId = options.modelId || window.AIModels?.getGeminiModelId('pro') || 'gemini-3.1-pro-preview';
             
             // Call AI for analysis
             let aiAnalysis;

@@ -190,8 +190,7 @@
             }
 
             const modelConfig = window.CAVSettings?.getModelConfig() || {};
-            const model = options.model || modelConfig.claudeModel || 'claude-sonnet-4-5-20250929';
-            const temperature = options.temperature ?? modelConfig.analysisTemperature ?? 0.3;
+            const model = window.AIModels.resolveModelId(options.model || modelConfig.claudeModel || 'claude-sonnet-5-5');
             const maxTokens = options.maxTokens || modelConfig.maxTokens || 8192;
 
             const messages = Array.isArray(prompt) ? prompt : [{ role: 'user', content: prompt }];
@@ -204,12 +203,7 @@
                     'anthropic-version': '2023-06-01',
                     'anthropic-dangerous-direct-browser-access': 'true'
                 },
-                body: JSON.stringify({
-                    model,
-                    max_tokens: maxTokens,  // Claude API requires 'max_tokens', not 'max_completion_tokens'
-                    temperature,
-                    messages
-                })
+                body: JSON.stringify(window.AIModels.buildClaudeRequest({ model, messages, maxTokens }))
             });
 
             if (!response.ok) {
@@ -221,7 +215,7 @@
             return {
                 provider: 'claude',
                 model,
-                content: data.content[0]?.text || '',
+                content: window.AIModels.getClaudeText(data),
                 usage: data.usage
             };
         }
@@ -232,17 +226,7 @@
         
         // Map user-friendly model names to actual OpenAI API model names
         mapOpenAIModel(userModel) {
-            const modelMap = {
-                'gpt-5.2': 'gpt-5.2',                       // GPT-5.2 flagship model
-                'gpt-5.2-2025-12-11': 'gpt-5.2-2025-12-11', // GPT-5.2 snapshot
-                'gpt-5': 'gpt-5',                           // GPT-5
-                'gpt-5-mini': 'gpt-5-mini',                 // GPT-5 Mini
-                'gpt-4o': 'gpt-4o',                         // GPT-4o (legacy)
-                'gpt-4o-mini': 'gpt-4o-mini',               // GPT-4o Mini (legacy)
-                'gpt-4-turbo': 'gpt-4-turbo',               // GPT-4 Turbo (legacy)
-                'gpt-4': 'gpt-4'                            // GPT-4 (legacy)
-            };
-            return modelMap[userModel] || 'gpt-5.2'; // Default to gpt-5.2
+            return window.AIModels.getOpenAIActualModelId(userModel);
         }
 
         async callOpenAI(prompt, options = {}) {
@@ -252,7 +236,7 @@
             }
 
             const modelConfig = window.CAVSettings?.getModelConfig() || {};
-            const userModel = options.mini ? 'gpt-5-mini' : (options.model || modelConfig.openaiVisionModel || 'gpt-5.2-2025-12-11');
+            const userModel = options.mini ? 'gpt-5.4-mini' : (options.model || modelConfig.openaiVisionModel || 'gpt-5.2-2025-12-11');
             const model = this.mapOpenAIModel(userModel);
             const temperature = options.temperature ?? modelConfig.analysisTemperature ?? 0.3;
             const maxTokens = options.maxTokens || modelConfig.maxTokens || 8192;
@@ -301,12 +285,7 @@
             const response = await fetch(API_ENDPOINTS.openai, {
                 method: 'POST',
                 headers,
-                body: JSON.stringify({
-                    model,
-                    max_completion_tokens: maxTokens,
-                    temperature,
-                    messages
-                })
+                body: JSON.stringify(window.AIModels.buildOpenAIRequest({ model, messages, maxTokens, temperature }))
             });
 
             if (!response.ok) {

@@ -100,21 +100,6 @@
         console.log('[EARLY AUTH] ✅ googleAuthCallback registered');
     </script>
     
-    <!-- Google GenAI SDK for Veo 3.1 Video Generation -->
-    <script type="module">
-        // Load Google GenAI SDK dynamically
-        (async function() {
-            try {
-                const { GoogleGenAI } = await import('https://esm.run/@google/genai');
-                window.GoogleGenAI = GoogleGenAI;
-                console.log('✅ Google GenAI SDK loaded successfully');
-            } catch (error) {
-                console.warn('⚠️ Google GenAI SDK not available:', error.message);
-                console.warn('   Video generation will fall back to REST API');
-            }
-        })();
-    </script>
-    
     <!-- Main Styles -->
     <link rel="stylesheet" href="validator.css?v=5.11.1">
     
@@ -1785,11 +1770,11 @@
     })();
     </script>
 
-    <!-- AI Models Configuration - Centralized AI model definitions (Gemini 3, GPT-5.2, Veo 3.1, Claude 4.5) -->
-    <script src="ai-models-config.js?v=1.0.1"></script>
+    <!-- AI Models Configuration - Centralized AI model definitions (Gemini, GPT, Claude) -->
+    <script src="ai-models-config.js?v=1.1.0"></script>
     
     <!-- AI Model Selector - User can choose which AI model to use -->
-    <script src="ai-model-selector.js?v=1.0.1"></script>
+    <script src="ai-model-selector.js?v=1.1.0"></script>
     
     <!-- Main Application Script v5.11.5 - SaaS Edition with MySQL Sync + Multi-Model AI Selection -->
     <script src="validator-app.js?v=5.11.5"></script>
@@ -1806,7 +1791,7 @@
     <!-- Auto-Fix Workflow -->
     <script src="auto-fix.js?v=5.11.0"></script>
     
-    <!-- AI Studio Interface (Nano Banana Pro + Veo 3.1 style) -->
+    <!-- AI Studio Interface (images and video) -->
     <script src="ai-studio.js?v=5.11.0"></script>
     
     <!-- Google Ads Builder - AI-powered ad creation -->
@@ -1837,10 +1822,10 @@
     <!-- Settings Module - API key management + Super Admin Platform Settings -->
     <script src="settings-module.js?v=5.11.0"></script>
     
-    <!-- AI Orchestrator - Multi-AI task routing with GPT-5.2 & Claude 4.5 -->
+    <!-- AI Orchestrator - Multi-AI task routing with GPT-5.2 & Claude 5.5 -->
     <script src="ai-orchestrator.js?v=5.11.0"></script>
     
-    <!-- AI Intelligence Engine - Chained Analysis Pipeline (GPT-5.2→SearchAPI→Claude 4.5) -->
+    <!-- AI Intelligence Engine - Chained Analysis Pipeline (GPT-5.2→SearchAPI→Claude 5.5) -->
     <script src="ai-intelligence-engine.js?v=5.11.0"></script>
     
     <!-- Analyze Module - Hook, CTA, Brand, Audio, Thumb-Stop, Predictions -->
@@ -5631,12 +5616,11 @@
                                                 <h3 style="margin: 0; font-size: 1rem; color: #fff;">🤖 AI Strategy Assistant</h3>
                                                 <select id="ai-model-select" style="padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: #fff; font-size: 0.75rem; cursor: pointer;">
                                                     <option value="gpt-5.2" selected>GPT-5.2 (Latest) 🚀</option>
-                                                    <option value="gpt-5-mini">GPT-5 mini (Fast)</option>
-                                                    <option value="gpt-4.1">GPT-4.1 (Stable)</option>
-                                                    <option value="claude-sonnet">Claude Sonnet 4.5 🔥</option>
-                                                    <option value="claude-opus">Claude Opus 4.5</option>
-                                                    <option value="gemini-3-flash">Gemini 2.0 Flash ⚡</option>
-                                                    <option value="gemini-3-pro">Gemini 1.5 Pro 🧠</option>
+                                                    <option value="gpt-5.4-mini">GPT-5.4 mini (Fast)</option>
+                                                    <option value="claude-sonnet">Claude Sonnet 5.5 🔥</option>
+                                                    <option value="claude-opus">Claude Opus 5.5</option>
+                                                    <option value="gemini-3-flash">Gemini 3 Flash ⚡</option>
+                                                    <option value="gemini-3-pro">Gemini 3.1 Pro 🧠</option>
                                                 </select>
                                             </div>
                                             <p style="margin: 0.25rem 0 0; font-size: 0.75rem; color: #6b7280;">Ask about ${company.name}'s creative strategy</p>
@@ -6329,14 +6313,12 @@ Provide accurate, realistic benchmarks.`;
                             
                             const selectedModel = modelSelect?.value || 'gemini';
                             const modelLabels = { 
-                                'gemini-3-flash': 'Gemini 2.0 Flash',
-                                'gemini-3-pro': 'Gemini 1.5 Pro',
-                                'gemini-2.5-flash': 'Gemini 2.0 Flash',
+                                'gemini-3-flash': 'Gemini 3 Flash',
+                                'gemini-3-pro': 'Gemini 3.1 Pro',
                                 'claude-sonnet': 'Claude Sonnet',
                                 'claude-opus': 'Claude Opus',
                                 'gpt-5.2': 'GPT-5.2',
-                                'gpt-5-mini': 'GPT-5 mini',
-                                'gpt-4.1': 'GPT-4.1'
+                                'gpt-5.4-mini': 'GPT-5.4 mini'
                             };
                             
                             // Save user message to history
@@ -6395,9 +6377,9 @@ Provide actionable, specific strategic advice. Use data points where available. 
                                 const claudeKey = localStorage.getItem('cav_claude_api_key') || window.CAVSettings?.getAPIKey?.('claude') || '';
                                 const openaiKey = localStorage.getItem('cav_openai_api_key') || window.CAVSettings?.getAPIKey?.('openai') || '';
                                 
-                                // Claude models (Sonnet 4.5 or Opus 4.5) - https://platform.claude.com/docs
+                                // Claude models (Sonnet 5.5 or Opus 5.5) - https://platform.claude.com/docs
                                 if ((selectedModel === 'claude-sonnet' || selectedModel === 'claude-opus') && claudeKey) {
-                                    const claudeModel = selectedModel === 'claude-opus' ? 'claude-opus-4-5-20250929' : 'claude-sonnet-4-5-20250929';
+                                    const claudeModel = selectedModel === 'claude-opus' ? 'claude-opus-5-5' : 'claude-sonnet-5-5';
                                     const res = await fetch('https://api.anthropic.com/v1/messages', {
                                         method: 'POST',
                                         headers: {
@@ -6406,24 +6388,17 @@ Provide actionable, specific strategic advice. Use data points where available. 
                                             'anthropic-version': '2023-06-01',
                                             'anthropic-dangerous-direct-browser-access': 'true'
                                         },
-                                        body: JSON.stringify({
+                                        body: JSON.stringify(window.AIModels.buildClaudeRequest({
                                             model: claudeModel,
-                                            max_tokens: 8192,
                                             messages: [{ role: 'user', content: contextPrompt }]
-                                        })
+                                        }))
                                     });
                                     const data = await res.json();
-                                    response = data.content?.[0]?.text || data.error?.message || 'No response received';
+                                    response = data.error?.message || window.AIModels.getClaudeText(data) || 'No response received';
                                 } 
-                                // OpenAI models (GPT-5.2, GPT-5 mini, GPT-4.1) - https://platform.openai.com/docs/models
-                                else if ((selectedModel === 'gpt-5.2' || selectedModel === 'gpt-5-mini' || selectedModel === 'gpt-4.1') && openaiKey) {
-                                    // Map user-friendly names to actual OpenAI API model names
-                                    const openaiModelMap = {
-                                        'gpt-5.2': 'gpt-5.2',       // Latest & Best
-                                        'gpt-5-mini': 'gpt-5-mini', // Fast & Cost-effective
-                                        'gpt-4.1': 'gpt-4.1'        // Stable
-                                    };
-                                    const openaiModel = openaiModelMap[selectedModel] || 'gpt-5.2';
+                                // OpenAI models (GPT-5.2, GPT-5.4 mini) - https://platform.openai.com/docs/models
+                                else if (selectedModel.startsWith('gpt-') && openaiKey) {
+                                    const openaiModel = window.AIModels.getOpenAIActualModelId(selectedModel);
                                     const res = await fetch('https://api.openai.com/v1/chat/completions', {
                                         method: 'POST',
                                         headers: {
@@ -6439,14 +6414,13 @@ Provide actionable, specific strategic advice. Use data points where available. 
                                     const data = await res.json();
                                     response = data.choices?.[0]?.message?.content || data.error?.message || 'No response received';
                                 } 
-                                // Gemini models (3 Flash, 3 Pro, 2.5 Flash) - https://ai.google.dev/gemini-api/docs/models
+                                // Gemini models (3 Flash, 3.1 Pro) - https://ai.google.dev/gemini-api/docs/models
                                 else if (geminiKey) {
                                     const geminiModelMap = {
-                                        'gemini-3-flash': 'gemini-2.0-flash',
-                                        'gemini-3-pro': 'gemini-1.5-pro',
-                                        'gemini-2.5-flash': 'gemini-2.0-flash'
+                                        'gemini-3-flash': 'gemini-3-flash-preview',
+                                        'gemini-3-pro': 'gemini-3.1-pro-preview'
                                     };
-                                    const geminiModel = geminiModelMap[selectedModel] || 'gemini-2.0-flash';
+                                    const geminiModel = geminiModelMap[selectedModel] || 'gemini-3-flash-preview';
                                     const res = await fetch(
                                         `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=` + geminiKey,
                                         {

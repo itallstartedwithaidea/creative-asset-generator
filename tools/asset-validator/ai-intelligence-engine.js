@@ -5,7 +5,7 @@
  * Architecture:
  * 1. GPT-5.2/GPT-4o: Visual extraction (raw data)
  * 2. SearchAPI: Contextual benchmarks & competitor research  
- * 3. Claude Opus 4.5: Strategic synthesis & recommendations
+ * 3. Claude Opus 5.5: Strategic synthesis & recommendations
  * 
  * Features:
  * - Chained AI pipeline for unique insights each time
@@ -566,7 +566,7 @@ Return ONLY valid JSON:
     "analysisMetadata": {
         "promptVersion": "${this.promptVersion}",
         "analyzedAt": "${new Date().toISOString()}",
-        "analyzedBy": "claude-opus-4-5-20250929",
+        "analyzedBy": "claude-opus-5-5",
         "confidenceLevel": 0.85
     }
 }`;
@@ -575,7 +575,7 @@ Return ONLY valid JSON:
             if (orchestrator.isProviderAvailable('claude')) {
                 result = await orchestrator.callClaude(strategicPrompt, {
                     temperature: 0.4,
-                    model: 'claude-sonnet-4-5-20250929'
+                    model: 'claude-sonnet-5-5'
                 });
             } else if (orchestrator.isProviderAvailable('openai')) {
                 // Fallback to OpenAI for strategic analysis
@@ -654,7 +654,7 @@ Return ONLY valid JSON:
                 );
                 analysis.pipelineSteps.push({
                     step: 'strategic_synthesis',
-                    provider: 'claude-opus-4-5-20250929',
+                    provider: 'claude-opus-5-5',
                     duration: Date.now() - step3Start,
                     success: true
                 });
@@ -758,7 +758,7 @@ Return ONLY valid JSON:
             if (orchestrator?.isProviderAvailable('openai')) {
                 const result = await orchestrator.callOpenAI(prompt, {
                     image: imageBase64,
-                    model: 'gpt-5-mini', // Fast, efficient GPT-5 Mini model
+                    model: 'gpt-5.4-mini', // Fast, efficient GPT-5 Mini model
                     temperature: 0.2
                 });
                 return this.parseJSON(result.content);
@@ -897,7 +897,7 @@ Return JSON:
 
     console.log(`🧠 AI Intelligence Engine v${ENGINE_VERSION} loaded`);
     console.log('   Features: Chained Analysis, Content-Type Prompts, Version Tracking');
-    console.log('   Pipeline: GPT-5.2 → SearchAPI → Claude Opus 4.5');
+    console.log('   Pipeline: GPT-5.2 → SearchAPI → Claude Opus 5.5');
 
 })();
 

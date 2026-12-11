@@ -197,7 +197,7 @@
                         targetDuration: issue.required,
                         method: 'loop_or_slow',
                         estimatedTime: '30-60 seconds',
-                        aiModel: 'Manual or Veo4',
+                        aiModel: 'Manual or Gemini Omni',
                     };
 
                 case 'duration_long':

@@ -11,13 +11,11 @@
  * - https://ai.google.dev/gemini-api/docs/imagen
  * - https://ai.google.dev/gemini-api/docs/video
  * - https://ai.google.dev/gemini-api/docs/thinking
- * - https://github.com/google-gemini/veo-3-nano-banana-gemini-api-quickstart
  * 
  * Models:
- * - Nano Banana (gemini-2.5-flash-image) - Fast image generation
- * - Nano Banana Pro (gemini-3-pro-image-preview) - Advanced 4K images with thinking
- * - Veo 3.1 (veo-3.1-generate-preview) - Video with native audio
- * - Veo 3.1 Fast (veo-3.1-fast-generate-preview) - Fast video generation
+ * - Nano Banana (gemini-3.1-flash-lite-image) - Fast image generation
+ * - Nano Banana Pro (gemini-3-pro-image) - Advanced 4K images with thinking
+ * - Gemini Omni Flash (gemini-omni-1.2-flash) - Video with native audio
  * - Gemini 3 Flash (gemini-3-flash-preview) - Analysis and extraction
  * 
  * Features:
@@ -68,15 +66,15 @@
     // ============================================
     const AI_MODELS = {
         // Nano Banana - Fast image generation (Gemini 2.5 Flash Image)
-        'gemini-2.5-flash-image': {
+        'gemini-3.1-flash-lite-image': {
             name: 'Nano Banana',
-            subtitle: 'gemini-2.5-flash-image',
+            subtitle: 'gemini-3.1-flash-lite-image',
             description: 'Fast, efficient image generation. 1024px max resolution. Best for high-volume, low-latency tasks.',
             capabilities: ['image_generation', 'image_editing', 'text_rendering'],
             icon: '🍌',
             color: '#f59e0b',
             endpoints: {
-                generate: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',
+                generate: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent',
             },
             maxTokens: 32768,
             supportsAspectRatio: true,
@@ -86,15 +84,15 @@
             aspectRatios: ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'],
         },
         // Nano Banana Pro - Advanced image generation (Gemini 3 Pro Image)
-        'gemini-3-pro-image-preview': {
+        'gemini-3-pro-image': {
             name: 'Nano Banana Pro',
-            subtitle: 'gemini-3-pro-image-preview',
+            subtitle: 'gemini-3-pro-image',
             description: 'State-of-the-art image generation. Up to 4K resolution. Google Search grounding. "Thinking" mode.',
             capabilities: ['image_generation', 'image_editing', 'outpainting', 'aspect_ratio_change', 'grounding', 'thinking'],
             icon: '🖼️',
             color: '#a855f7',
             endpoints: {
-                generate: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:generateContent',
+                generate: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent',
             },
             maxTokens: 32768,
             supportsAspectRatio: true,
@@ -103,50 +101,20 @@
             resolutions: ['1K', '2K', '4K'],
             aspectRatios: ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'],
         },
-        // Veo 3.1 - Video generation with native audio
-        // Docs: https://ai.google.dev/gemini-api/docs/video
-        // Quickstart: https://github.com/google-gemini/veo-3-nano-banana-gemini-api-quickstart
-        'veo-3.1-generate-preview': {
-            name: 'Veo 3.1',
-            subtitle: 'veo-3.1-generate-preview',
-            description: 'State-of-the-art video generation with native audio. 720p/1080p. 4-8 seconds, extendable to 148s.',
-            capabilities: ['text_to_video', 'image_to_video', 'video_extension', 'native_audio', 'reference_images', 'interpolation'],
+        // Gemini Omni - Video generation with native audio (replaces Veo)
+        // Docs: https://ai.google.dev/gemini-api/docs/omni
+        'gemini-omni-1.2-flash': {
+            name: 'Gemini Omni Flash',
+            subtitle: 'gemini-omni-1.2-flash',
+            description: 'Video generation with native audio, from text or an image. 720p/1080p. 3-15 seconds.',
+            capabilities: ['text_to_video', 'image_to_video', 'native_audio'],
             icon: '🎬',
             color: '#22c55e',
-            // Uses SDK: ai.models.generateVideos() - async polling required
-            sdkMethod: 'generateVideos',
-            paidOnly: true, // Veo requires billing-enabled API key
-            maxDuration: 148, // With extensions
-            baseDuration: 8,
-            durationOptions: [4, 6, 8],
-            supportsMotionStyle: true,
-            supportsAudio: true,
-            supportsReferenceImages: true,
-            maxReferenceImages: 3,
-            resolutions: ['720p', '1080p'], // 1080p only for 8s duration
-            aspectRatios: ['16:9', '9:16'],
-            frameRate: 24,
-            // Limitations per docs:
-            // - Request latency: Min 11s, Max 6 minutes
-            // - Videos stored for 2 days then deleted
-            // - SynthID watermarking applied
-        },
-        // Veo 3.1 Fast - Faster video generation
-        'veo-3.1-fast-generate-preview': {
-            name: 'Veo 3.1 Fast',
-            subtitle: 'veo-3.1-fast-generate-preview',
-            description: 'Fast video generation optimized for speed. Best for rapid A/B testing, ads, and social content.',
-            capabilities: ['text_to_video', 'image_to_video', 'native_audio'],
-            icon: '⚡',
-            color: '#10b981',
-            sdkMethod: 'generateVideos',
             paidOnly: true,
-            maxDuration: 8,
-            durationOptions: [4, 6, 8],
+            maxDuration: 15,
             supportsAudio: true,
             resolutions: ['720p', '1080p'],
             aspectRatios: ['16:9', '9:16'],
-            frameRate: 24,
         },
         // Gemini 3 Flash - Analysis, extraction, and image generation
         'gemini-3-flash-preview': {
@@ -166,7 +134,7 @@
     // DEFAULT SETTINGS
     // ============================================
     const DEFAULT_SETTINGS = {
-        selectedModel: 'gemini-3-pro-image-preview', // Nano Banana Pro
+        selectedModel: 'gemini-3-pro-image', // Nano Banana Pro
         temperature: 1.0,
         aspectRatio: 'auto',
         numImages: 1,
@@ -240,7 +208,10 @@
         loadSettings() {
             try {
                 const saved = localStorage.getItem(AI_STORAGE.SETTINGS);
-                return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : { ...DEFAULT_SETTINGS };
+                const settings = saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : { ...DEFAULT_SETTINGS };
+                settings.selectedModel = window.AIModels?.resolveModelId(settings.selectedModel) || settings.selectedModel;
+                if (!AI_MODELS[settings.selectedModel]) settings.selectedModel = DEFAULT_SETTINGS.selectedModel;
+                return settings;
             } catch {
                 return { ...DEFAULT_SETTINGS };
             }
@@ -331,8 +302,8 @@
             this.isGenerating = true;
             
             // Get the selected model, default to Nano Banana Pro
-            const selectedModelKey = this.settings.selectedModel || 'gemini-3-pro-image-preview';
-            const model = AI_MODELS[selectedModelKey] || AI_MODELS['gemini-3-pro-image-preview'];
+            const selectedModelKey = this.settings.selectedModel || 'gemini-3-pro-image';
+            const model = AI_MODELS[selectedModelKey] || AI_MODELS['gemini-3-pro-image'];
             
             if (!model) {
                 throw new Error(`Model ${selectedModelKey} not found`);
@@ -648,9 +619,8 @@
         }
 
         // ----------------------------------------
-        // VIDEO GENERATION (Veo 3.1) - Based on official Google documentation
-        // https://ai.google.dev/gemini-api/docs/video
-        // https://github.com/google-gemini/veo-3-nano-banana-gemini-api-quickstart
+        // VIDEO GENERATION (Gemini Omni)
+        // https://ai.google.dev/gemini-api/docs/omni
         // ----------------------------------------
         async generateVideo(prompt, options = {}) {
             if (!this.hasApiKey()) {
@@ -659,21 +629,19 @@
 
             this.isGenerating = true;
             
-            // Support both Veo 3.1 and Veo 3.1 Fast
-            const useFastModel = this.settings.selectedModel === 'veo-3.1-fast-generate-preview';
-            const modelName = useFastModel ? 'veo-3.1-fast-generate-preview' : 'veo-3.1-generate-preview';
-            const modelDisplayName = useFastModel ? 'Veo 3.1 Fast' : 'Veo 3.1';
+            const modelName = 'gemini-omni-1.2-flash';
+            const modelDisplayName = 'Gemini Omni Flash';
             
             const imageBase64 = options.sourceImage?.base64 || null;
             const hasImage = !!imageBase64;
             
-            // Get aspect ratio - Veo only supports 16:9 and 9:16
+            // Get aspect ratio - Omni supports 16:9 and 9:16
             let aspectRatio = this.settings.aspectRatio;
             if (aspectRatio === 'auto' || !['16:9', '9:16'].includes(aspectRatio)) {
                 aspectRatio = '16:9'; // Default to landscape
             }
             
-            // Resolution: Veo only supports 720p or 1080p (NOT 1K, 2K, 4K like images)
+            // Resolution: this app offers 720p or 1080p for video (NOT 1K, 2K, 4K like images)
             // Convert image resolution to video resolution if needed
             let resolution = this.settings.resolution || '720p';
             if (!['720p', '1080p'].includes(resolution)) {
@@ -698,195 +666,45 @@
             console.log('   Resolution:', resolution);
 
             try {
-                // Check if GoogleGenAI SDK is available
-                if (window.GoogleGenAI) {
-                    console.log(`🎥 Using Google GenAI SDK for ${modelDisplayName}...`);
-                    
-                    const ai = new window.GoogleGenAI({ apiKey: this.apiKey });
-                    
-                    // Build payload per official documentation
-                    const generateVideoPayload = {
-                        model: modelName,
-                        prompt: fullPrompt,
-                        config: {
-                            numberOfVideos: 1,
-                            resolution: resolution,
-                            aspectRatio: aspectRatio,
-                        }
-                    };
-                    
-                    // Add image if available (image-to-video)
-                    // Per docs: image parameter for initial frame
-                    if (hasImage) {
-                        const cleanBase64 = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');
-                        generateVideoPayload.image = {
-                            imageBytes: cleanBase64,
-                            mimeType: options.sourceImage?.mimeType || 'image/jpeg'
-                        };
-                        console.log('📷 Using source image for image-to-video');
-                    } else {
-                        console.log('📝 Text-to-video mode (no source image)');
-                    }
-                    
-                    console.log('📤 Submitting video generation request...', generateVideoPayload);
-                    let operation = await ai.models.generateVideos(generateVideoPayload);
-                    console.log('⏳ Video generation operation started:', operation);
-                    
-                    // Poll until done - per docs, check operation.done
-                    let pollCount = 0;
-                    const maxPolls = 60; // 10 minutes max (Veo can take up to 6 minutes)
-                    while (!operation.done && pollCount < maxPolls) {
-                        await new Promise(resolve => setTimeout(resolve, 10000)); // 10 second intervals
-                        pollCount++;
-                        console.log(`⏳ Generating video... (${pollCount * 10}s elapsed)`);
-                        
-                        try {
-                            operation = await ai.operations.getVideosOperation({ operation: operation });
-                        } catch (pollError) {
-                            console.warn('Poll error (retrying):', pollError);
-                        }
-                    }
-                    
-                    console.log('📦 Operation result:', JSON.stringify(operation, null, 2));
-                    
-                    if (operation?.response) {
-                        // Handle both camelCase and snake_case property names
-                        const videos = operation.response.generatedVideos || 
-                                      operation.response.generated_videos ||
-                                      [];
-                        
-                        console.log(`📹 Found ${videos.length} generated video(s)`);
-                        
-                        if (videos.length > 0) {
-                            const firstVideo = videos[0];
-                            const videoObj = firstVideo?.video || firstVideo;
-                            const videoUri = videoObj?.uri;
-                            
-                            console.log('📦 Video object:', videoObj);
-                            
-                            if (videoUri) {
-                                console.log('📥 Fetching video from:', videoUri);
-                                
-                                // Try SDK download first, then fallback to fetch
-                                let videoBlob = null;
-                                
-                                try {
-                                    // Use SDK's files.download if available
-                                    if (ai.files?.download && videoObj) {
-                                        console.log('📥 Using SDK files.download...');
-                                        await ai.files.download({ file: videoObj });
-                                        // SDK should save the file, but we need a URL for display
-                                    }
-                                } catch (downloadErr) {
-                                    console.warn('SDK download not available:', downloadErr.message);
-                                }
-                                
-                                // Fallback: Direct fetch
-                                if (!videoBlob) {
-                                    const decodedUri = decodeURIComponent(videoUri);
-                                    const fetchUrl = decodedUri.includes('?') 
-                                        ? `${decodedUri}&key=${this.apiKey}`
-                                        : `${decodedUri}?key=${this.apiKey}`;
-                                    
-                                    console.log('📥 Fetching video via URL...');
-                                    const res = await fetch(fetchUrl);
-                                    
-                                    if (!res.ok) {
-                                        throw new Error(`Failed to download video: ${res.status} ${res.statusText}`);
-                                    }
-                                    
-                                    videoBlob = await res.blob();
-                                }
-                                
-                                if (videoBlob) {
-                                    const objectUrl = URL.createObjectURL(videoBlob);
-                                    console.log(`✅ ${modelDisplayName} video generation successful!`);
-                                    
-                                    // Log to history (without large data)
-                                    this.addToHistory({
-                                        type: 'video_generation',
-                                        model: modelName,
-                                        modelName: modelDisplayName,
-                                        prompt: fullPrompt,
-                                        mode: hasImage ? 'image-to-video' : 'text-to-video',
-                                        aspectRatio: aspectRatio,
-                                        resolution: resolution,
-                                        timestamp: new Date().toISOString(),
-                                        status: 'completed',
-                                    });
-                                    
-                                    return {
-                                        success: true,
-                                        model: modelName,
-                                        modelName: modelDisplayName,
-                                        mode: hasImage ? 'image-to-video' : 'text-to-video',
-                                        videoUrl: objectUrl,
-                                        videoBlob: videoBlob,
-                                        text: null,
-                                        images: [],
-                                    };
-                                }
-                            } else {
-                                console.error('❌ No video URI in response:', firstVideo);
-                            }
-                        } else {
-                            console.error('❌ No videos in response. Full response:', operation.response);
-                            
-                            // Check for error/blocked reason
-                            if (operation.response.blockedReason) {
-                                throw new Error(`Video blocked: ${operation.response.blockedReason}`);
-                            }
-                        }
-                    } else {
-                        console.error('❌ No response in operation:', operation);
-                        
-                        // Check if operation has error
-                        if (operation?.error) {
-                            throw new Error(`Generation error: ${operation.error.message || JSON.stringify(operation.error)}`);
-                        }
-                    }
-                    
-                    // If we get here, something went wrong
-                    throw new Error(
-                        'Video generation completed but no video was returned.\n\n' +
-                        'Possible reasons:\n' +
-                        '• The prompt may have been blocked by safety filters\n' +
-                        '• Audio processing issues (Veo 3.1 includes audio)\n' +
-                        '• API quota or permission issues\n\n' +
-                        'Try a different prompt or check your API access at https://aistudio.google.com'
-                    );
-                }
-                
-                // Fallback: REST API (note: video generation is async and needs polling)
-                console.log('⚠️ GoogleGenAI SDK not available, trying REST API...');
-                throw new Error(
-                    'Video generation requires the Google GenAI SDK.\n\n' +
-                    'The SDK should auto-load. Please refresh the page and try again.\n' +
-                    'Alternatively, use Google AI Studio directly: https://aistudio.google.com'
-                );
+                const videoBlob = await window.AIModels.generateVideo({
+                    apiKey: this.apiKey,
+                    prompt: fullPrompt,
+                    image: hasImage ? {
+                        data: imageBase64.replace(/^data:image\/[a-z]+;base64,/, ''),
+                        mimeType: options.sourceImage?.mimeType || 'image/jpeg'
+                    } : null,
+                    aspectRatio,
+                    resolution,
+                    duration: options.duration
+                });
+                const mode = hasImage ? 'image-to-video' : 'text-to-video';
 
+                this.addToHistory({
+                    type: 'video_generation',
+                    model: modelName,
+                    modelName: modelDisplayName,
+                    prompt: fullPrompt,
+                    mode,
+                    aspectRatio,
+                    resolution,
+                    timestamp: new Date().toISOString(),
+                    status: 'completed',
+                });
+
+                return {
+                    success: true,
+                    model: modelName,
+                    modelName: modelDisplayName,
+                    mode,
+                    videoUrl: URL.createObjectURL(videoBlob),
+                    videoBlob,
+                    text: null,
+                    images: [],
+                };
             } catch (error) {
                 console.error('❌ Video generation failed:', error);
-                
-                // Provide helpful error messages
-                let userMessage = error.message;
-                
-                if (error.message.includes('Requested entity was not found')) {
-                    userMessage = 'Model not found. Your API key may not have access to Veo 3.1.\n\n' +
-                        'Veo is a paid-only model. Make sure:\n' +
-                        '• Your API key has billing enabled\n' +
-                        '• You have access to Veo models\n\n' +
-                        'Check your access at https://aistudio.google.com';
-                } else if (error.message.includes('API_KEY_INVALID') || error.message.includes('permission')) {
-                    userMessage = 'Invalid API key or permission denied.\n\n' +
-                        'Please configure a valid, billing-enabled API key in Settings.';
-                } else if (error.message.includes('CORS') || error.message.includes('fetch')) {
-                    userMessage = 'Network error during video generation.\n\n' +
-                        'Try refreshing the page or use Google AI Studio directly:\n' +
-                        'https://aistudio.google.com';
-                }
-                
-                throw new Error(userMessage);
+                throw new Error(`Video generation failed: ${error.message}\n\n` +
+                    'Video needs a Gemini API key with billing turned on. Check yours at https://aistudio.google.com');
             } finally {
                 this.isGenerating = false;
             }
@@ -1017,7 +835,7 @@
 
                 this.addToHistory({
                     type: 'video_to_still',
-                    model: 'gemini-2-flash',
+                    model: this.settings.selectedModel,
                     prompt,
                     timestamp: new Date().toISOString(),
                 });
@@ -2621,8 +2439,8 @@
             const thoughts = container.querySelector('#ai-thoughts-content');
             
             // Determine model type and appropriate action
-            const selectedModel = studio.settings.selectedModel || 'gemini-3-pro-image-preview';
-            const isVideoModel = selectedModel.includes('veo');
+            const selectedModel = studio.settings.selectedModel || 'gemini-3-pro-image';
+            const isVideoModel = selectedModel.includes('omni');
             const isImageModel = selectedModel.includes('image') || selectedModel.includes('flash-image');
             const isAnalysisModel = selectedModel === 'gemini-3-flash-preview';
             
@@ -2653,7 +2471,7 @@
                 
                 // Route to appropriate generation method based on model type
                 if (isVideoModel) {
-                    // Video generation with Veo 3.1
+                    // Video generation with Gemini Omni
                     console.log('🎬 Routing to video generation...');
                     console.log('   Has previous image:', !!lastGeneratedImage);
                     
@@ -2741,7 +2559,7 @@
                             url: result.videoUrl,
                             thumbnail: result.thumbnail || window.cavAIStudioLastImage,
                             prompt: prompt,
-                            model: result.modelName || 'veo-3.1',
+                            model: result.modelName || 'Gemini Omni Flash',
                             duration: result.duration,
                             format: 'mp4',
                             metadata: {
@@ -2757,7 +2575,7 @@
                         <div class="ai-generation-result">
                             <div class="ai-generation-header">
                                 <span class="ai-generation-icon">🎬</span>
-                                <span class="ai-generation-title">Video Generated with ${result.modelName || 'Veo 3.1'}</span>
+                                <span class="ai-generation-title">Video Generated with ${result.modelName || 'Gemini Omni'}</span>
                                 <span class="ai-generation-mode" style="margin-left: auto; font-size: 0.75rem; color: #94a3b8;">
                                     ${result.mode === 'image-to-video' ? '📷→🎬 Image-to-Video' : '📝→🎬 Text-to-Video'}
                                 </span>
@@ -2838,7 +2656,7 @@
                                 `).join('')}
                             </div>
                             <p style="font-size: 0.8rem; color: #22c55e; margin-top: 0.75rem; text-align: center;">
-                                ${isPMaxSet ? '💡 Upload these to Google Ads for your Performance Max campaigns!' : '💡 Want to animate this image? Select <strong>Veo 3.1</strong> and describe the motion!'}
+                                ${isPMaxSet ? '💡 Upload these to Google Ads for your Performance Max campaigns!' : '💡 Want to animate this image? Select <strong>Gemini Omni</strong> and describe the motion!'}
                             </p>
                         </div>
                     `;
@@ -3486,7 +3304,7 @@ Generate a professional, high-quality image based on this analysis.`;
     window.AI_MODELS = AI_MODELS;
 
     console.log('🤖 AI Studio Interface loaded - Version 3.0.0');
-    console.log('   Models: Nano Banana Pro, Veo4, Gemini 2.0 Flash');
+    console.log('   Models: Nano Banana Pro, Gemini Omni, Gemini 3 Flash');
     console.log('   Features: Library picker, File upload, Landing page to image');
 
 })();

@@ -2946,8 +2946,8 @@ Return JSON with YOUR ACTUAL COMPETITIVE ANALYSIS:
 
         console.log('[KWA] Calling AI with prompt length:', prompt.length, 'maxTokens:', maxTokens);
 
-        // Try Gemini 3 Flash first, fallback to Gemini 2.0 Flash
-        const models = ['gemini-3-flash-preview', 'gemini-2.0-flash-exp'];
+        // Try Gemini 3 Flash first, fallback to Gemini 3.5 Flash-Lite
+        const models = ['gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
         let lastError = null;
 
         for (const model of models) {

@@ -3568,11 +3568,10 @@ Respond ONLY with the JSON object, no additional text.`;
                 'anthropic-version': '2023-06-01',
                 'anthropic-dangerous-direct-browser-access': 'true'
             },
-            body: JSON.stringify({
-                model: 'claude-sonnet-4-5-20250929',
-                max_tokens: 8192,
+            body: JSON.stringify(window.AIModels.buildClaudeRequest({
+                model: 'claude-sonnet-5-5',
                 messages: [{ role: 'user', content: prompt }]
-            })
+            }))
         });
         
         if (!response.ok) {
@@ -3581,7 +3580,7 @@ Respond ONLY with the JSON object, no additional text.`;
         }
         
         const data = await response.json();
-        const text = data.content?.[0]?.text || '';
+        const text = window.AIModels.getClaudeText(data);
         
         // Parse JSON from response - sanitize control characters first
         const jsonMatch = text.match(/\{[\s\S]*\}/);

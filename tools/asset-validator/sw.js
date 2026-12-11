@@ -9,8 +9,8 @@
  * - Faster subsequent visits
  */
 
-const CACHE_NAME = 'cav-v4.2.0';
-const RUNTIME_CACHE = 'cav-runtime-v4.2.0';
+const CACHE_NAME = 'cav-v4.3.0';
+const RUNTIME_CACHE = 'cav-runtime-v4.3.0';
 
 // Files to cache immediately on install
 const PRECACHE_URLS = [
@@ -46,7 +46,7 @@ const EXTERNAL_CACHE_URLS = [
 
 // Install event - cache core files
 self.addEventListener('install', event => {
-    console.log('[SW] Installing Service Worker v4.2.0');
+    console.log('[SW] Installing Service Worker v4.3.0');
     
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -66,7 +66,7 @@ self.addEventListener('install', event => {
 
 // Activate event - clean old caches
 self.addEventListener('activate', event => {
-    console.log('[SW] Activating Service Worker v4.2.0');
+    console.log('[SW] Activating Service Worker v4.3.0');
     
     event.waitUntil(
         caches.keys()
@@ -192,5 +192,5 @@ self.addEventListener('message', event => {
     }
 });
 
-console.log('[SW] Service Worker loaded - v4.2.0');
+console.log('[SW] Service Worker loaded - v4.3.0');
 

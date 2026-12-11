@@ -5,14 +5,14 @@
  * 
  * Features:
  * - AI-powered image resizing/extending (outpainting)
- * - Still image to video animation (Veo4)
+ * - Still image to video animation (Gemini Omni)
  * - Video to still frame extraction
  * - Derivative file management with original linking
  * - Side-by-side comparison viewer
  * 
  * Powered by:
  * - Gemini 3 Pro Image Preview (image manipulation)
- * - Veo4 (video generation)
+ * - Gemini Omni (video generation)
  * - Google AI Studio APIs
  */
 
@@ -32,10 +32,10 @@
         
         // Models
         MODELS: {
-            IMAGE_EDIT: 'gemini-2.0-flash-exp',           // For image editing/outpainting
-            IMAGE_GENERATE: 'gemini-3-pro-image-preview', // For image generation
-            VIDEO_GENERATE: 'veo-2.0-generate-001',       // For video from image
-            IMAGE_UNDERSTAND: 'gemini-2.0-flash-exp',     // For video to still
+            IMAGE_EDIT: 'gemini-nano-banana-3',           // For image editing/outpainting
+            IMAGE_GENERATE: 'gemini-3-pro-image', // For image generation
+            VIDEO_GENERATE: 'gemini-omni-1.2-flash',    // For video from image
+            IMAGE_UNDERSTAND: 'gemini-3-flash-preview',   // For video to still
         },
         
         // Default settings
@@ -202,7 +202,7 @@
         }
 
         // ----------------------------------------
-        // Still Image to Video (Veo4)
+        // Still Image to Video (Gemini Omni)
         // ----------------------------------------
         
         /**
@@ -232,7 +232,7 @@
             });
 
             try {
-                const result = await this.callVeoVideoGenerate(asset.dataUrl, prompt, {
+                const result = await this.callVideoGenerate(asset.dataUrl, prompt, {
                     duration,
                     fps: options.fps || this.config.DEFAULTS.VIDEO_FPS,
                     aspectRatio: options.aspectRatio || this.detectAspectRatio(asset),
@@ -519,46 +519,32 @@
         }
 
         /**
-         * Call Veo API for video generation
-         * Note: This is a placeholder for the actual Veo4 API integration
+         * Animate an image with Gemini Omni
          */
-        async callVeoVideoGenerate(imageDataUrl, prompt, options = {}) {
-            // Veo4 API integration
-            // The actual implementation depends on Google's Veo4 API availability
-            
-            console.log('🎬 Calling Veo4 API for video generation...');
-            console.log('Prompt:', prompt);
-            console.log('Options:', options);
-
-            // For now, return a placeholder that indicates where the video would be
-            // In production, this would call the actual Veo4 endpoint
-            
-            const requestBody = {
-                model: this.config.MODELS.VIDEO_GENERATE,
-                prompt: prompt,
+        async callVideoGenerate(imageDataUrl, prompt, options = {}) {
+            const blob = await window.AIModels.generateVideo({
+                apiKey: this.apiKey,
+                prompt,
+                duration: options.duration,
+                aspectRatio: options.aspectRatio,
                 image: {
-                    imageBytes: imageDataUrl.split(',')[1],
-                },
-                videoConfig: {
-                    aspectRatio: options.aspectRatio || '16:9',
-                    durationSeconds: options.duration || 6,
-                    fps: options.fps || 24,
-                },
-                generationConfig: {
-                    numberOfVideos: 1,
-                },
-            };
-
-            // Placeholder response structure
-            // In production, poll for completion and retrieve video
+                    data: imageDataUrl.split(',')[1],
+                    mimeType: imageDataUrl.match(/^data:([^;]+);/)?.[1] || 'image/jpeg'
+                }
+            });
+            const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
             return {
-                dataUrl: null, // Would contain video data URL
+                dataUrl,
                 mimeType: 'video/mp4',
                 duration: options.duration,
-                width: 1920,
-                height: 1080,
-                status: 'pending', // Would be 'completed' when ready
-                operationId: 'veo_' + Date.now(), // For polling status
+                width: options.aspectRatio === '9:16' ? 720 : 1280,
+                height: options.aspectRatio === '9:16' ? 1280 : 720,
+                status: 'completed',
             };
         }
 
@@ -787,7 +773,7 @@
                             <ul style="font-size: 0.85rem; color: #c4b5fd; list-style: none;">
                                 <li>✓ Gemini 3 Pro Image (Image editing)</li>
                                 <li>✓ Gemini 2.0 Flash (Image analysis)</li>
-                                <li>✓ Veo 2.0 / Veo4 (Video generation)</li>
+                                <li>✓ Gemini Omni (Video generation)</li>
                             </ul>
                         </div>
                     </div>
@@ -1241,7 +1227,7 @@
     window.cavAIAdapter.createAdaptButton = createAdaptButton;
 
     console.log('🤖 AI Asset Adapter loaded - Version 1.0.0');
-    console.log('   Supported: Image Outpainting, Image-to-Video (Veo4), Video-to-Still');
+    console.log('   Supported: Image Outpainting, Image-to-Video (Gemini Omni), Video-to-Still');
 
 })();
 

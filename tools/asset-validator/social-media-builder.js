@@ -1192,11 +1192,10 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
                     'anthropic-version': '2023-06-01',
                     'anthropic-dangerous-direct-browser-access': 'true'
                 },
-                body: JSON.stringify({
-                    model: 'claude-sonnet-4-20250514',
-                    max_tokens: 8192,
+                body: JSON.stringify(window.AIModels.buildClaudeRequest({
+                    model: 'claude-sonnet-5-5',
                     messages: [{ role: 'user', content: prompt }]
-                })
+                }))
             });
 
             if (!response.ok) {
@@ -1205,7 +1204,7 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
             }
 
             const result = await response.json();
-            return result.content?.[0]?.text || '';
+            return window.AIModels.getClaudeText(result);
         } else {
             const response = await fetch('https://api.openai.com/v1/chat/completions', {
                 method: 'POST',
@@ -1213,12 +1212,11 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${apiKey}`
                 },
-                body: JSON.stringify({
-                    model: 'gpt-4o',
+                body: JSON.stringify(window.AIModels.buildOpenAIRequest({
+                    model: 'gpt-5.2',
                     messages: [{ role: 'user', content: prompt }],
-                    temperature: 0.8,
-                    max_tokens: 8192
-                })
+                    temperature: 0.8
+                }))
             });
 
             if (!response.ok) {

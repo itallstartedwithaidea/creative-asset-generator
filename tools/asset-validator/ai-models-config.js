@@ -1,12 +1,12 @@
 /**
  * AI Models Configuration
  * Centralized configuration for all AI models used across the Creative Asset Validator
- * Version: 1.0.1 - January 17, 2026
+ * Version: 1.1.0 - December 10, 2026
  * 
  * Updated with latest model IDs from official documentation:
  * - Gemini 3: https://ai.google.dev/gemini-api/docs (Jan 2026)
  * - GPT-5.2: OpenAI API Reference (Dec 2025)
- * - Veo 3.1: Google AI Studio
+ * - Gemini Omni (video): https://ai.google.dev/gemini-api/docs/omni
  * - Claude: Anthropic API Reference
  * 
  * This file ensures all modules use the latest AI models consistently.
@@ -15,11 +15,11 @@
 (function() {
     'use strict';
 
-    const VERSION = '1.0.1';
+    const VERSION = '1.1.0';
 
     // ============================================
     // LATEST AI MODELS CONFIGURATION
-    // Based on official documentation as of January 2026
+    // Based on official documentation as of December 2026
     // ============================================
 
     const AIModels = {
@@ -33,11 +33,11 @@
         gemini: {
             // Gemini 3 Pro - Most capable for complex tasks
             pro: {
-                id: 'gemini-3-pro-preview',
-                name: 'Gemini 3 Pro',
-                subtitle: 'gemini-3-pro-preview',
+                id: 'gemini-3.1-pro-preview',
+                name: 'Gemini 3.1 Pro',
+                subtitle: 'gemini-3.1-pro-preview',
                 description: 'Most intelligent model for complex tasks requiring broad world knowledge and advanced reasoning',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent',
                 maxInputTokens: 1000000,
                 maxOutputTokens: 64000,
                 knowledgeCutoff: 'January 2025',
@@ -67,14 +67,13 @@
                 color: '#4285f4'
             },
 
-            // Gemini 2.0 Flash (Legacy/Fallback)
-            flash2: {
-                id: 'gemini-2.0-flash-exp',
-                name: 'Gemini 2.0 Flash',
-                subtitle: 'gemini-2.0-flash-exp',
-                description: 'Fast and efficient model for quick analysis (legacy)',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent',
-                maxOutputTokens: 8192,
+            // Gemini 3.5 Flash-Lite - fallback
+            flashLite: {
+                id: 'gemini-3.5-flash-lite',
+                name: 'Gemini 3.5 Flash-Lite',
+                subtitle: 'gemini-3.5-flash-lite',
+                description: 'Fast, low-cost fallback for quick analysis',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
                 capabilities: ['text', 'analysis', 'json', 'code'],
                 icon: '⚡',
                 color: '#4285f4'
@@ -88,11 +87,11 @@
         imagen: {
             // Nano Banana - Fast image generation (Gemini 2.5 Flash Image)
             nanoBanana: {
-                id: 'gemini-2.5-flash-image',
+                id: 'gemini-3.1-flash-lite-image',
                 name: 'Nano Banana',
-                subtitle: 'gemini-2.5-flash-image',
+                subtitle: 'gemini-3.1-flash-lite-image',
                 description: 'Fast, efficient image generation',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent',
                 maxImages: 4,
                 maxResolution: '1536x1536',
                 capabilities: ['image-generation', 'image-editing'],
@@ -102,11 +101,11 @@
 
             // Nano Banana Pro - Highest quality image generation (Gemini 3 Pro Image)
             nanoBananaPro: {
-                id: 'gemini-3-pro-image-preview',
+                id: 'gemini-3-pro-image',
                 name: 'Nano Banana Pro',
-                subtitle: 'gemini-3-pro-image-preview',
+                subtitle: 'gemini-3-pro-image',
                 description: 'Highest quality image generation. 4K resolution. Google Search grounding. Thinking mode.',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:generateContent',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent',
                 maxImages: 8,
                 maxResolution: '4096x4096',
                 knowledgeCutoff: 'January 2025',
@@ -118,53 +117,35 @@
                 color: '#fbbc04'
             },
 
-            // Imagen 3
-            imagen3: {
-                id: 'imagen-3.0-generate-002',
-                name: 'Imagen 3',
-                subtitle: 'imagen-3.0-generate-002',
-                description: 'Google\'s photorealistic image generation model',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict',
-                maxImages: 4,
-                maxResolution: '1024x1024',
-                capabilities: ['image-generation', 'photorealistic'],
+            // Nano Banana 3 - image editing (replaces Imagen 3)
+            nanoBanana3: {
+                id: 'gemini-nano-banana-3',
+                name: 'Nano Banana 3',
+                subtitle: 'gemini-nano-banana-3',
+                description: 'Image generation and editing',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent',
+                capabilities: ['image-generation', 'image-editing'],
                 icon: '🎨',
                 color: '#ea4335'
             }
         },
 
         // ============================================
-        // GOOGLE VEO 3.1 MODELS (Video Generation)
-        // Docs: https://ai.google.dev/gemini-api/docs/video
+        // GOOGLE GEMINI OMNI (Video Generation)
+        // Replaces Veo. Docs: https://ai.google.dev/gemini-api/docs/omni
         // ============================================
-        veo: {
-            // Veo 3.1 - State-of-the-art video generation with native audio
-            veo31: {
-                id: 'veo-3.1-generate-preview',
-                name: 'Veo 3.1',
-                subtitle: 'veo-3.1-generate-preview',
-                description: 'State-of-the-art video generation with native audio. 720p/1080p. 4-8 seconds, extendable to 148s.',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-generate-preview:predict',
-                maxDuration: 148,
+        video: {
+            omni: {
+                id: 'gemini-omni-1.2-flash',
+                name: 'Gemini Omni Flash',
+                subtitle: 'gemini-omni-1.2-flash',
+                description: 'Video generation with native audio, from text or an image. 3-15 seconds.',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/interactions',
+                maxDuration: 15,
                 resolutions: ['720p', '1080p'],
-                capabilities: ['video-generation', 'native-audio', 'text-to-video', 'image-to-video', 'video-extension'],
-                aspectRatios: ['16:9', '9:16', '1:1'],
+                capabilities: ['video-generation', 'native-audio', 'text-to-video', 'image-to-video'],
+                aspectRatios: ['16:9', '9:16'],
                 icon: '🎬',
-                color: '#34a853'
-            },
-
-            // Veo 3.1 Fast - Faster video generation
-            veo31Fast: {
-                id: 'veo-3.1-fast-generate-preview',
-                name: 'Veo 3.1 Fast',
-                subtitle: 'veo-3.1-fast-generate-preview',
-                description: 'Fast video generation optimized for speed. Best for rapid A/B testing, ads, and social content.',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-fast-generate-preview:predict',
-                maxDuration: 8,
-                resolutions: ['720p'],
-                capabilities: ['video-generation', 'fast', 'text-to-video'],
-                aspectRatios: ['16:9', '9:16', '1:1'],
-                icon: '⚡🎬',
                 color: '#34a853'
             }
         },
@@ -174,11 +155,11 @@
         // Docs: https://docs.anthropic.com/en/docs/models
         // ============================================
         claude: {
-            // Claude Opus 4.5 - Most capable
+            // Claude Opus 5.5 - Most capable
             opus: {
-                id: 'claude-opus-4-5-20250929',
-                name: 'Claude Opus 4.5',
-                subtitle: 'claude-opus-4-5-20250929',
+                id: 'claude-opus-5-5',
+                name: 'Claude Opus 5.5',
+                subtitle: 'claude-opus-5-5',
                 description: 'Most capable Claude model for complex tasks and extended thinking',
                 endpoint: 'https://api.anthropic.com/v1/messages',
                 maxTokens: 32768,
@@ -187,11 +168,11 @@
                 color: '#d97706'
             },
 
-            // Claude Sonnet 4.5 - Balanced performance
+            // Claude Sonnet 5.5 - Balanced performance
             sonnet: {
-                id: 'claude-sonnet-4-5-20250929',
-                name: 'Claude Sonnet 4.5',
-                subtitle: 'claude-sonnet-4-5-20250929',
+                id: 'claude-sonnet-5-5',
+                name: 'Claude Sonnet 5.5',
+                subtitle: 'claude-sonnet-5-5',
                 description: 'Balanced performance and speed for most tasks',
                 endpoint: 'https://api.anthropic.com/v1/messages',
                 maxTokens: 16384,
@@ -200,11 +181,11 @@
                 color: '#d97706'
             },
 
-            // Claude Haiku 4 - Fast
+            // Claude Haiku 5.5 - Fast
             haiku: {
-                id: 'claude-haiku-4-20250929',
-                name: 'Claude Haiku 4',
-                subtitle: 'claude-haiku-4-20250929',
+                id: 'claude-haiku-5-5',
+                name: 'Claude Haiku 5.5',
+                subtitle: 'claude-haiku-5-5',
                 description: 'Fastest Claude model for quick responses',
                 endpoint: 'https://api.anthropic.com/v1/messages',
                 maxTokens: 8192,
@@ -238,59 +219,16 @@
                 color: '#10a37f'
             },
 
-            // GPT-5 - Previous flagship
-            gpt5: {
-                id: 'gpt-5',
-                name: 'GPT-5',
-                subtitle: 'gpt-5',
-                description: 'Previous flagship model',
-                endpoint: 'https://api.openai.com/v1/chat/completions',
-                maxInputTokens: 400000,
-                maxOutputTokens: 128000,
-                pricing: { input: 1.25, output: 10 },
-                capabilities: ['text', 'analysis', 'vision', 'code', 'reasoning'],
-                icon: '🤖',
-                color: '#10a37f'
-            },
-
-            // GPT-5 Mini - Fast and cost-effective
+            // GPT-5.4 Mini - Fast and cost-effective
             gpt5Mini: {
-                id: 'gpt-5-mini',
-                name: 'GPT-5 Mini',
-                subtitle: 'gpt-5-mini',
+                id: 'gpt-5.4-mini',
+                name: 'GPT-5.4 Mini',
+                subtitle: 'gpt-5.4-mini',
                 description: 'Fast and cost-effective for simpler tasks',
                 endpoint: 'https://api.openai.com/v1/chat/completions',
                 maxOutputTokens: 32000,
-                pricing: { input: 0.25, output: 1 },
                 capabilities: ['text', 'analysis', 'code'],
                 icon: '⚡',
-                color: '#10a37f'
-            },
-
-            // GPT-4o - Multimodal (for backward compatibility)
-            gpt4o: {
-                id: 'gpt-4o',
-                name: 'GPT-4o',
-                subtitle: 'gpt-4o',
-                description: 'Multimodal model (legacy)',
-                endpoint: 'https://api.openai.com/v1/chat/completions',
-                maxTokens: 16384,
-                capabilities: ['text', 'analysis', 'vision', 'code'],
-                icon: '👁️',
-                color: '#10a37f'
-            },
-
-            // DALL-E 3 - Image generation
-            dalle3: {
-                id: 'dall-e-3',
-                name: 'DALL-E 3',
-                subtitle: 'dall-e-3',
-                description: 'OpenAI image generation',
-                endpoint: 'https://api.openai.com/v1/images/generations',
-                maxImages: 1,
-                maxResolution: '1024x1792',
-                capabilities: ['image-generation'],
-                icon: '🎨',
                 color: '#10a37f'
             }
         },
@@ -418,9 +356,9 @@
             'image-editing': AIModels.imagen.nanoBananaPro,
             'image-analysis': AIModels.gemini.flash,
             
-            // Video tasks - Use Veo 3.1
-            'video-generation': AIModels.veo.veo31,
-            'video-fast': AIModels.veo.veo31Fast,
+            // Video tasks
+            'video-generation': AIModels.video.omni,
+            'video-fast': AIModels.video.omni,
             'video-analysis': AIModels.gemini.flash,
             
             // Vision/Multimodal
@@ -478,28 +416,138 @@
     }
 
     /**
-     * Get the actual OpenAI model ID to use in API calls
-     * Maps user-friendly names to actual API model IDs
+     * Retired model IDs and what replaces them. Saved settings can still hold
+     * an old ID, so every request goes through resolveModelId().
      */
+    const RETIRED_MODELS = {
+        'claude-sonnet-4-20250514': 'claude-sonnet-5-5',
+        'claude-sonnet-4-5-20250929': 'claude-sonnet-5-5',
+        'claude-opus-4-5-20250929': 'claude-opus-5-5',
+        'claude-haiku-4-20250929': 'claude-haiku-5-5',
+        'gpt-5': 'gpt-5.2',
+        'gpt-5-mini': 'gpt-5.4-mini',
+        'gpt-4.1': 'gpt-5.4-mini',
+        'gpt-4o': 'gpt-5.4-mini',
+        'gpt-4o-mini': 'gpt-5.4-mini',
+        'gpt-4-turbo': 'gpt-5.2',
+        'gpt-4': 'gpt-5.2',
+        'gemini-3-pro-preview': 'gemini-3.1-pro-preview',
+        'gemini-3-pro-image-preview': 'gemini-3-pro-image',
+        'gemini-2.5-flash-image': 'gemini-3.1-flash-lite-image',
+        'gemini-2.0-flash-exp': 'gemini-3.5-flash-lite',
+        'imagen-3.0-generate-002': 'gemini-nano-banana-3',
+        'veo-3.1-generate-preview': 'gemini-omni-1.2-flash',
+        'veo-3.1-fast-generate-preview': 'gemini-omni-1.2-flash'
+    };
+
+    function resolveModelId(modelId) {
+        return RETIRED_MODELS[modelId] || modelId;
+    }
+
     function getOpenAIActualModelId(requestedModel) {
-        const modelMap = {
-            'gpt-5.2': 'gpt-5.2',
-            'gpt-5.2-2025-12-11': 'gpt-5.2-2025-12-11',
-            'gpt-5': 'gpt-5',
-            'gpt-5-mini': 'gpt-5-mini',
-            'gpt-4o': 'gpt-4o',
-            'gpt-4o-mini': 'gpt-4o-mini',
-            'gpt-4-turbo': 'gpt-4-turbo',
-            'gpt-4': 'gpt-4'
-        };
-        return modelMap[requestedModel] || 'gpt-5.2';
+        const modelId = resolveModelId(requestedModel);
+        return modelId?.startsWith('gpt-') ? modelId : 'gpt-5.2';
     }
 
     /**
-     * Get Veo model configuration
+     * Claude request body. Current Claude models reject `temperature`, and they
+     * think before answering, so max_tokens needs room for both.
      */
-    function getVeoModel(speed = 'full') {
-        return speed === 'fast' ? AIModels.veo.veo31Fast : AIModels.veo.veo31;
+    function buildClaudeRequest({ model, messages, maxTokens = 8192 }) {
+        return {
+            model: resolveModelId(model) || AIModels.claude.sonnet.id,
+            max_tokens: Math.max(maxTokens, 8192),
+            messages
+        };
+    }
+
+    /**
+     * Text of a Claude reply. The first block can be a thinking block.
+     */
+    function getClaudeText(data) {
+        if (data?.stop_reason === 'refusal') {
+            throw new Error('Claude declined this request. Reword it and try again.');
+        }
+        return (data?.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+    }
+
+    /**
+     * OpenAI chat request body. Only GPT-5.2 still takes `temperature`.
+     */
+    function buildOpenAIRequest({ model, messages, maxTokens = 8192, temperature, json = false }) {
+        const modelId = getOpenAIActualModelId(model);
+        return {
+            model: modelId,
+            messages,
+            max_completion_tokens: maxTokens,
+            ...(temperature != null && modelId.startsWith('gpt-5.2') ? { temperature } : {}),
+            ...(json ? { response_format: { type: 'json_object' } } : {})
+        };
+    }
+
+    /**
+     * Make a video with Gemini Omni and return it as a Blob.
+     * @param {object} o - apiKey, prompt, image ({ data, mimeType }, base64 without
+     *   the data: prefix), aspectRatio (16:9 or 9:16), resolution, duration in seconds
+     */
+    async function generateVideo({ apiKey, prompt, image = null, aspectRatio = '16:9', resolution = '720p', duration = 8 }) {
+        const BASE = 'https://generativelanguage.googleapis.com/v1beta';
+        const headers = { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey };
+        const seconds = Math.min(15, Math.max(3, Math.round(Number(duration) || 8)));
+
+        const response = await fetch(`${BASE}/interactions`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+                model: AIModels.video.omni.id,
+                input: image
+                    ? [{ type: 'image', data: image.data, mime_type: image.mimeType || 'image/jpeg' }, { type: 'text', text: prompt }]
+                    : prompt,
+                response_format: {
+                    type: 'video',
+                    aspect_ratio: aspectRatio === '9:16' ? '9:16' : '16:9',
+                    resolution,
+                    duration: `${seconds}s`,
+                    delivery: 'uri'
+                }
+            })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.error?.message || `Video request failed (${response.status})`);
+        }
+
+        const video = data.output_video || (data.steps || [])
+            .filter(step => step.type === 'model_output')
+            .flatMap(step => step.content || [])
+            .find(part => part.type === 'video');
+        if (!video) {
+            throw new Error('No video was returned. The prompt or image may have been blocked by safety filters.');
+        }
+        if (video.data) {
+            return new Blob([Uint8Array.from(atob(video.data), c => c.charCodeAt(0))], { type: 'video/mp4' });
+        }
+
+        // Google processes the file before it can be downloaded.
+        const fileId = video.uri?.match(/files\/([A-Za-z0-9_-]+)/)?.[1];
+        if (!fileId) throw new Error('Google returned a video without a download link.');
+        for (let i = 0; i < 60; i++) {
+            const file = await (await fetch(`${BASE}/files/${fileId}`, { headers })).json();
+            if (file.state === 'ACTIVE') break;
+            if (file.state === 'FAILED') throw new Error('Google could not process the video.');
+            if (i === 59) throw new Error('The video was not ready after 5 minutes.');
+            await new Promise(resolve => setTimeout(resolve, 5000));
+        }
+        const download = await fetch(`${BASE}/files/${fileId}:download?alt=media`, { headers });
+        if (!download.ok) throw new Error(`Failed to download the video (${download.status})`);
+        return download.blob();
+    }
+
+    /**
+     * Get the video model configuration
+     */
+    function getVideoModel() {
+        return AIModels.video.omni;
     }
 
     /**
@@ -553,7 +601,12 @@
         getClaudeModel,
         getOpenAIModel,
         getOpenAIActualModelId,
-        getVeoModel,
+        getVideoModel,
+        resolveModelId,
+        buildClaudeRequest,
+        getClaudeText,
+        buildOpenAIRequest,
+        generateVideo,
         getImagenModel,
         getCloudinaryCapability,
         getGoogleVisionFeature,
@@ -561,30 +614,26 @@
 
         // Quick access to models
         gemini: {
-            pro: AIModels.gemini.pro,           // gemini-3-pro-preview
+            pro: AIModels.gemini.pro,           // gemini-3.1-pro-preview
             flash: AIModels.gemini.flash,       // gemini-3-flash-preview
-            flash2: AIModels.gemini.flash2      // gemini-2.0-flash-exp (legacy)
+            flashLite: AIModels.gemini.flashLite
         },
         imagen: {
-            nanoBanana: AIModels.imagen.nanoBanana,           // gemini-2.5-flash-image
-            nanoBananaPro: AIModels.imagen.nanoBananaPro,     // gemini-3-pro-image-preview
-            imagen3: AIModels.imagen.imagen3
+            nanoBanana: AIModels.imagen.nanoBanana,           // gemini-3.1-flash-lite-image
+            nanoBananaPro: AIModels.imagen.nanoBananaPro,     // gemini-3-pro-image
+            nanoBanana3: AIModels.imagen.nanoBanana3
         },
-        veo: {
-            veo31: AIModels.veo.veo31,           // veo-3.1-generate-preview
-            veo31Fast: AIModels.veo.veo31Fast    // veo-3.1-fast-generate-preview
+        video: {
+            omni: AIModels.video.omni
         },
         claude: {
-            opus: AIModels.claude.opus,          // claude-opus-4-5-20250929
-            sonnet: AIModels.claude.sonnet,      // claude-sonnet-4-5-20250929
-            haiku: AIModels.claude.haiku         // claude-haiku-4-20250929
+            opus: AIModels.claude.opus,          // claude-opus-5-5
+            sonnet: AIModels.claude.sonnet,      // claude-sonnet-5-5
+            haiku: AIModels.claude.haiku         // claude-haiku-5-5
         },
         openai: {
             gpt52: AIModels.openai.gpt52,        // gpt-5.2-2025-12-11
-            gpt5: AIModels.openai.gpt5,          // gpt-5
-            gpt5Mini: AIModels.openai.gpt5Mini,  // gpt-5-mini
-            gpt4o: AIModels.openai.gpt4o,        // gpt-4o (legacy)
-            dalle3: AIModels.openai.dalle3
+            gpt5Mini: AIModels.openai.gpt5Mini
         },
         cloudinary: AIModels.cloudinary,
         googleVision: AIModels.googleVision
@@ -594,7 +643,7 @@
     console.log('📊 Available Models:');
     console.log('   Gemini 3:', AIModels.gemini.pro.id, '|', AIModels.gemini.flash.id);
     console.log('   Imagen:', AIModels.imagen.nanoBananaPro.id);
-    console.log('   Veo:', AIModels.veo.veo31.id, '|', AIModels.veo.veo31Fast.id);
+    console.log('   Video:', AIModels.video.omni.id);
     console.log('   Claude:', AIModels.claude.opus.id);
     console.log('   OpenAI:', AIModels.openai.gpt52.id);
 

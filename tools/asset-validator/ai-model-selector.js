@@ -27,9 +27,9 @@
             capabilities: ['text', 'vision', 'analysis', 'code'],
             apiKeyRequired: 'gemini'
         },
-        'gemini-3-pro-preview': {
-            id: 'gemini-3-pro-preview',
-            name: 'Gemini 3 Pro',
+        'gemini-3.1-pro-preview': {
+            id: 'gemini-3.1-pro-preview',
+            name: 'Gemini 3.1 Pro',
             provider: 'google',
             icon: '🧠',
             color: '#4285f4',
@@ -53,9 +53,9 @@
             capabilities: ['text', 'vision', 'analysis', 'code', 'reasoning'],
             apiKeyRequired: 'openai'
         },
-        'gpt-5-mini': {
-            id: 'gpt-5-mini',
-            name: 'GPT-5 Mini',
+        'gpt-5.4-mini': {
+            id: 'gpt-5.4-mini',
+            name: 'GPT-5.4 Mini',
             provider: 'openai',
             icon: '⚡',
             color: '#10a37f',
@@ -67,9 +67,9 @@
         },
 
         // Anthropic Claude Models
-        'claude-opus-4-5-20250929': {
-            id: 'claude-opus-4-5-20250929',
-            name: 'Claude Opus 4.5',
+        'claude-opus-5-5': {
+            id: 'claude-opus-5-5',
+            name: 'Claude Opus 5.5',
             provider: 'anthropic',
             icon: '🎭',
             color: '#d97706',
@@ -79,9 +79,9 @@
             capabilities: ['text', 'vision', 'analysis', 'code', 'reasoning'],
             apiKeyRequired: 'claude'
         },
-        'claude-sonnet-4-5-20250929': {
-            id: 'claude-sonnet-4-5-20250929',
-            name: 'Claude Sonnet 4.5',
+        'claude-sonnet-5-5': {
+            id: 'claude-sonnet-5-5',
+            name: 'Claude Sonnet 5.5',
             provider: 'anthropic',
             icon: '📝',
             color: '#d97706',
@@ -109,7 +109,8 @@
         // Load saved preference
         loadPreference() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                const stored = localStorage.getItem(STORAGE_KEY);
+                const saved = window.AIModels?.resolveModelId(stored) || stored;
                 if (saved && SELECTABLE_MODELS[saved]) {
                     return saved;
                 }
@@ -520,25 +521,19 @@
         async _callOpenAI(prompt, modelId, apiKey, options = {}) {
             const { temperature = 0.7, maxTokens = 4096 } = options;
 
-            // GPT-5.x models use max_completion_tokens instead of max_tokens
-            const isGPT5 = modelId.startsWith('gpt-5');
-            const tokenParam = isGPT5 
-                ? { max_completion_tokens: maxTokens }
-                : { max_tokens: maxTokens };
-
             const response = await fetch('https://api.openai.com/v1/chat/completions', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${apiKey}`
                 },
-                body: JSON.stringify({
+                body: JSON.stringify(window.AIModels.buildOpenAIRequest({
                     model: modelId,
                     messages: [{ role: 'user', content: prompt }],
+                    maxTokens,
                     temperature,
-                    ...tokenParam,
-                    response_format: { type: 'json_object' }
-                })
+                    json: true
+                }))
             });
 
             if (!response.ok) {
@@ -553,20 +548,21 @@
         }
 
         async _callClaude(prompt, modelId, apiKey, options = {}) {
-            const { temperature = 0.7, maxTokens = 4096 } = options;
+            const { maxTokens = 8192 } = options;
 
             const response = await fetch('https://api.anthropic.com/v1/messages', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'x-api-key': apiKey,
-                    'anthropic-version': '2023-06-01'
+                    'anthropic-version': '2023-06-01',
+                    'anthropic-dangerous-direct-browser-access': 'true'
                 },
-                body: JSON.stringify({
+                body: JSON.stringify(window.AIModels.buildClaudeRequest({
                     model: modelId,
-                    max_tokens: maxTokens,
-                    messages: [{ role: 'user', content: prompt }]
-                })
+                    messages: [{ role: 'user', content: prompt }],
+                    maxTokens
+                }))
             });
 
             if (!response.ok) {
@@ -575,7 +571,7 @@
             }
 
             const data = await response.json();
-            const text = data.content?.[0]?.text || '';
+            const text = window.AIModels.getClaudeText(data);
             
             return this._parseJSON(text);
         }

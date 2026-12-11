@@ -67,14 +67,14 @@
     const DEFAULT_SETTINGS = {
         version: SETTINGS_VERSION,
         apiKeys: {
-            claude: { key: '', model: 'claude-sonnet-4-5-20250929', status: 'untested', lastTested: null },
+            claude: { key: '', model: 'claude-sonnet-5-5', status: 'untested', lastTested: null },
             openai: { key: '', orgId: '', model: 'gpt-5.2-2025-12-11', status: 'untested', lastTested: null },
             searchapi: { key: '', status: 'untested', lastTested: null },
             gemini: { key: '', model: 'gemini-3-flash-preview', status: 'untested', lastTested: null },
             googleVision: { key: '', status: 'untested', lastTested: null }
         },
         modelConfig: {
-            claudeModel: 'claude-sonnet-4-5-20250929',
+            claudeModel: 'claude-sonnet-5-5',
             openaiVisionModel: 'gpt-5.2-2025-12-11',
             analysisTemperature: 0.3,
             creativeTemperature: 0.7,
@@ -961,6 +961,14 @@
                 }
             });
             
+            // Saved settings can name a model that has since been retired
+            const resolve = window.AIModels?.resolveModelId || (id => id);
+            for (const provider of Object.values(merged.apiKeys)) {
+                if (provider?.model) provider.model = resolve(provider.model);
+            }
+            merged.modelConfig.claudeModel = resolve(merged.modelConfig.claudeModel);
+            merged.modelConfig.openaiVisionModel = resolve(merged.modelConfig.openaiVisionModel);
+
             return merged;
         }
 
@@ -1313,11 +1321,10 @@
                         'anthropic-version': '2023-06-01',
                         'anthropic-dangerous-direct-browser-access': 'true'
                     },
-                    body: JSON.stringify({
+                    body: JSON.stringify(window.AIModels.buildClaudeRequest({
                         model: this.settings.apiKeys.claude.model,
-                        max_tokens: 10,
                         messages: [{ role: 'user', content: 'Say "connected" in one word.' }]
-                    })
+                    }))
                 });
 
                 if (response.ok) {
@@ -1358,11 +1365,11 @@
                 const response = await fetch(API_ENDPOINTS.openai, {
                     method: 'POST',
                     headers,
-                    body: JSON.stringify({
-                        model: 'gpt-4o-mini',
-                        max_completion_tokens: 10,
+                    body: JSON.stringify(window.AIModels.buildOpenAIRequest({
+                        model: 'gpt-5.4-mini',
+                        maxTokens: 1000,
                         messages: [{ role: 'user', content: 'Say "connected" in one word.' }]
-                    })
+                    }))
                 });
 
                 if (response.ok) {
@@ -3423,11 +3430,11 @@
                         <div class="cav-config-item">
                             <label>Claude Model</label>
                             <select id="config-claude-model">
-                                <option value="claude-sonnet-4-5-20250929" ${config.claudeModel === 'claude-sonnet-4-5-20250929' ? 'selected' : ''}>
-                                    Claude Sonnet 4.5 🔥 (Recommended)
+                                <option value="claude-sonnet-5-5" ${config.claudeModel === 'claude-sonnet-5-5' ? 'selected' : ''}>
+                                    Claude Sonnet 5.5 🔥 (Recommended)
                                 </option>
-                                <option value="claude-opus-4-5-20250929" ${config.claudeModel === 'claude-opus-4-5-20250929' ? 'selected' : ''}>
-                                    Claude Opus 4.5 (Complex Tasks)
+                                <option value="claude-opus-5-5" ${config.claudeModel === 'claude-opus-5-5' ? 'selected' : ''}>
+                                    Claude Opus 5.5 (Complex Tasks)
                                 </option>
                             </select>
                             <span class="cav-config-hint">Sonnet for most tasks, Opus for complex analysis</span>
@@ -3437,13 +3444,10 @@
                             <label>OpenAI Vision Model</label>
                             <select id="config-openai-model">
                                 <option value="gpt-5.2" ${config.openaiVisionModel === 'gpt-5.2' ? 'selected' : ''}>
-                                    GPT-5.2 🚀 (Latest & Best)
+                                    GPT-5.2 (Best quality)
                                 </option>
-                                <option value="gpt-5-mini" ${config.openaiVisionModel === 'gpt-5-mini' ? 'selected' : ''}>
-                                    GPT-5 Mini (Faster)
-                                </option>
-                                <option value="gpt-4.1" ${config.openaiVisionModel === 'gpt-4.1' ? 'selected' : ''}>
-                                    GPT-4.1 (Stable)
+                                <option value="gpt-5.4-mini" ${config.openaiVisionModel === 'gpt-5.4-mini' ? 'selected' : ''}>
+                                    GPT-5.4 Mini (Faster)
                                 </option>
                             </select>
                             <span class="cav-config-hint">GPT-5.2 for best visual analysis quality</span>
@@ -4059,7 +4063,7 @@
                                 </div>
                                 <div class="platform-admin-info">
                                     <h4 style="margin: 0; color: white;">Claude (Shareable)</h4>
-                                    <p style="margin: 4px 0 0; color: #94a3b8; font-size: 13px;">Claude 4.5 for allowed users</p>
+                                    <p style="margin: 4px 0 0; color: #94a3b8; font-size: 13px;">Claude 5.5 for allowed users</p>
                                     <span style="font-size: 12px; color: ${sharedKeys.anthropic ? '#22c55e' : '#64748b'};">
                                         ${sharedKeys.anthropic ? '✓ Configured' : 'Not set'}
                                     </span>
@@ -5206,8 +5210,8 @@
                         return;
                     }
                     
-                    // Use Nano Banana Pro (gemini-3-pro-image-preview) for highest quality avatar generation
-                    const modelId = 'gemini-3-pro-image-preview';
+                    // Use Nano Banana Pro (gemini-3-pro-image) for highest quality avatar generation
+                    const modelId = 'gemini-3-pro-image';
                     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${apiKey}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },

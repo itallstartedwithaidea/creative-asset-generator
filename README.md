@@ -62,8 +62,8 @@ The application runs entirely client-side with optional cloud synchronization, r
 ### Key Capabilities
 
 - **Asset validation** against 50+ advertising platform specifications
-- **Multi-model AI analysis** via Claude, GPT-4, and Gemini
-- **AI image/video generation** via Google Imagen and Veo 3.1
+- **Multi-model AI analysis** via Claude, GPT, and Gemini
+- **AI image/video generation** via Google Nano Banana and Gemini Omni
 - **Google Ads and social media ad copy generation** with CSV export
 - **Keyword and landing page intelligence** for PPC/SEO
 - **Campaign strategy planning** with placement matrices and fatigue prediction
@@ -116,7 +116,7 @@ Multi-dimensional creative analysis powered by AI. Upload or select an asset and
 - **Thumb-Stop Score** — Predict whether the asset will stop a user mid-scroll based on visual contrast, text overlay, facial presence, and motion
 - **Performance Prediction** — Estimate engagement rate, CTR, conversion potential, and view-through rate with confidence intervals
 
-Each analysis dimension produces a 0–100 score with evidence-based reasoning and actionable recommendations. The system can orchestrate Claude, GPT-4, and Gemini simultaneously to provide multi-perspective analysis.
+Each analysis dimension produces a 0–100 score with evidence-based reasoning and actionable recommendations. The system can orchestrate Claude, GPT, and Gemini simultaneously to provide multi-perspective analysis.
 
 #### 3. AI Studio
 
@@ -124,14 +124,14 @@ Each analysis dimension produces a 0–100 score with evidence-based reasoning a
 
 Direct access to Google's generative AI capabilities for creating new visual assets from text or existing images.
 
-- **Text-to-Image** — Generate visuals from descriptions using Gemini Imagen (Nano Banana and Nano Banana Pro models)
-- **Image-to-Video** — Convert still images to motion video with Veo 3.1 (with native audio generation)
+- **Text-to-Image** — Generate visuals from descriptions using Nano Banana and Nano Banana Pro
+- **Image-to-Video** — Convert still images to motion video with Gemini Omni (with native audio generation)
 - **Multi-Image Generation** — Generate up to 8 image variations in a single request
 - **Google Ads PMax Presets** — One-click generation of all Performance Max required sizes
 - **Outpainting** — Extend images to new aspect ratios
 - **Background Removal** — Isolate subjects with AI segmentation
 - Prompt input with system instructions and temperature control
-- Model selection: Nano Banana, Nano Banana Pro, Veo 3.1, Veo 3.1 Fast, Gemini 3 Flash
+- Model selection: Nano Banana, Nano Banana Pro, Gemini Omni, Gemini 3 Flash
 - Aspect ratio, resolution, and thinking level controls
 - Google Search grounding support
 - Generation history with local persistence
@@ -160,7 +160,7 @@ AI-powered campaign builder supporting all major Google Ads campaign types with 
 - **6 Campaign Types:** RSA (Responsive Search Ads), Performance Max, Display, Demand Gen, Video, Shopping
 - AI-generated headlines and descriptions with proper character limits per type
 - Headline type distribution: benefit, feature, urgency, social proof, question, problem, solution, offer/CTA
-- Multi-provider AI: Anthropic Claude, OpenAI GPT-4, Google Gemini
+- Multi-provider AI: Anthropic Claude, OpenAI GPT, Google Gemini
 - Campaign refinement with AI feedback loops
 - Saved campaigns with local persistence
 - Google Ads Editor CSV export format
@@ -179,7 +179,7 @@ Generate platform-specific ad copy for every major social platform with characte
 - Character limit enforcement with optimal length guidance
 - Mobile-safe text truncation warnings
 - Platform-specific field sets (primary text, headline, description, CTA, etc.)
-- AI-powered copy generation using Claude, GPT-4, or Gemini
+- AI-powered copy generation using Claude, GPT, or Gemini
 - Export as CSV or copy individual fields
 
 #### 7. Keyword & Landing Page Analyzer
@@ -266,7 +266,7 @@ Connect to external services to import assets from existing workflows. Each inte
 
 Centralized configuration for AI providers, storage, security, and application preferences.
 
-- API key management for Claude (Anthropic), GPT-4 (OpenAI), Gemini (Google), and SearchAPI
+- API key management for Claude (Anthropic), GPT (OpenAI), Gemini (Google), and SearchAPI
 - Connection testing with live validation for each provider
 - Encrypted key storage (AES-256-GCM)
 - Admin-level API key sharing — admins can share keys with team members
@@ -538,7 +538,7 @@ All endpoints require authentication via Bearer token (obtained from Google OAut
 
 | File | Size | Description |
 |---|---|---|
-| `ai-adapter.js` | 48 KB | AI provider abstraction (Claude, GPT-4, Gemini) |
+| `ai-adapter.js` | 48 KB | AI provider abstraction (Claude, GPT, Gemini) |
 | `ai-orchestrator.js` | 32 KB | Multi-AI task routing system |
 | `ai-intelligence-engine.js` | 33 KB | AI intelligence orchestration |
 | `ai-enhanced-analysis.js` | 30 KB | Enhanced creative analysis layer |
@@ -546,7 +546,7 @@ All endpoints require authentication via Bearer token (obtained from Google OAut
 | `ai-model-selector.js` | 24 KB | Model selection UI component |
 | `ai-library-manager.js` | 39 KB | AI asset library management |
 | `ai-library-integration.js` | 267 KB | AI library integration layer |
-| `ai-studio.js` | 159 KB | Generative AI (Imagen, Veo 3.1) |
+| `ai-studio.js` | 159 KB | Generative AI (Nano Banana, Gemini Omni) |
 | `analyze-module.js` | 133 KB | Creative intelligence (hook, CTA, brand, audio, thumb-stop) |
 | `strategy-module.js` | 108 KB | Deployment planning, A/B tests, fatigue prediction |
 | `learn-module.js` | 312 KB | Knowledge intelligence, benchmarks, swipe files |
@@ -779,7 +779,7 @@ sw.js
 | Database | MySQL 8.0+ |
 | Edge Functions | Supabase (Deno/TypeScript) |
 | Auth | Google Identity Services (OAuth 2.0) |
-| AI Providers | Anthropic Claude, OpenAI GPT-4, Google Gemini |
+| AI Providers | Anthropic Claude, OpenAI GPT, Google Gemini |
 | Image/Video CDN | Cloudinary |
 | Local Storage | IndexedDB |
 | Encryption | Web Crypto API (AES-256-GCM, PBKDF2) |

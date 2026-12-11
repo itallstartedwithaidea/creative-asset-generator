@@ -80,7 +80,7 @@
                 data: videoData.base64 || videoData.url,
                 thumbnail: videoData.thumbnail,
                 prompt: videoData.prompt || '',
-                model: videoData.model || 'veo',
+                model: videoData.model || 'gemini-omni',
                 duration: videoData.duration || null,
                 width: videoData.width || null,
                 height: videoData.height || null,
@@ -485,7 +485,7 @@ Respond in JSON format:
                 }
             }
 
-            // Try Claude as fallback (Claude 4.5 for deep analysis)
+            // Try Claude as fallback (Claude 5.5 for deep analysis)
             const claudeKey = getKey('claude');
             if (!result && claudeKey) {
                 try {
@@ -593,12 +593,12 @@ Respond in JSON format:
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${key}`
                     },
-                    body: JSON.stringify({
-                        model: 'gpt-4o',  // Use GPT-4o for best analysis
+                    body: JSON.stringify(window.AIModels.buildOpenAIRequest({
+                        model: 'gpt-5.2',
                         messages: [{ role: 'user', content: prompt }],
                         temperature: 0.2,
-                        response_format: { type: 'json_object' }
-                    })
+                        json: true
+                    }))
                 });
 
                 const data = await response.json();
@@ -623,13 +623,13 @@ Respond in JSON format:
                     headers: {
                         'Content-Type': 'application/json',
                         'x-api-key': key,
-                        'anthropic-version': '2023-06-01'
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
                     },
-                    body: JSON.stringify({
-                        model: 'claude-sonnet-4-5-20250929',  // Use Claude 4.5 Sonnet
-                        max_tokens: 1024,
+                    body: JSON.stringify(window.AIModels.buildClaudeRequest({
+                        model: 'claude-sonnet-5-5',
                         messages: [{ role: 'user', content: prompt }]
-                    })
+                    }))
                 });
 
                 const data = await response.json();
@@ -637,7 +637,7 @@ Respond in JSON format:
                     console.error('[AI Library] Claude error:', data.error.message);
                     return null;
                 }
-                const content = data?.content?.[0]?.text || '';
+                const content = window.AIModels.getClaudeText(data);
                 return content;
             } catch (e) {
                 console.error('[AI Library] Claude call failed:', e);

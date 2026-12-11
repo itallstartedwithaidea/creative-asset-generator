@@ -12,9 +12,9 @@
 
 **The complete solution for validating, organizing, and optimizing advertising creative assets across 50+ platforms with bulletproof data persistence.**
 
-> 🎉 **NEW: v5.11.0 is here!** - 100% deletion reliability, zero console errors, world-class diagnostics. [See What's New →](README-v5.11.0.md)
+> 🎉 **NEW: v5.11.0 is here!** - 100% deletion reliability, zero console errors, world-class diagnostics.
 
-[Quick Start](#quick-start) | [v5.11.0 Docs](README-v5.11.0.md) | [Features](#core-features) | [Deployment](#deployment)
+[Quick Start](#quick-start) | [Features](#core-features) | [Deployment](#deployment)
 
 </div>
 
@@ -81,7 +81,7 @@ Each variation maintains proper aspect ratios and includes AI upscaling for low-
 Direct access to AI generation capabilities:
 
 - **Text-to-Image**: Generate visuals from descriptions using Gemini
-- **Image-to-Video**: Convert still images to motion with Veo 3.1
+- **Image-to-Video**: Convert still images to motion with Gemini Omni
 - **Outpainting**: Extend images to new aspect ratios
 - **Background Removal**: Isolate subjects instantly
 

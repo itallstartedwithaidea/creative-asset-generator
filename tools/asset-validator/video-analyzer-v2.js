@@ -1292,12 +1292,12 @@ Return JSON:
         getEnhancementModel() {
             // Check for available secondary models (prefer GPT-5.2 or Claude)
             if (window.AIModelSelector?.hasAPIKey?.('gpt-5.2')) return 'gpt-5.2';
-            if (window.AIModelSelector?.hasAPIKey?.('claude-opus-4-5-20250929')) return 'claude-opus-4-5-20250929';
-            if (window.AIModelSelector?.hasAPIKey?.('claude-sonnet-4-5-20250929')) return 'claude-sonnet-4-5-20250929';
+            if (window.AIModelSelector?.hasAPIKey?.('claude-opus-5-5')) return 'claude-opus-5-5';
+            if (window.AIModelSelector?.hasAPIKey?.('claude-sonnet-5-5')) return 'claude-sonnet-5-5';
             
             // Check via CAVSettings
             if (window.CAVSettings?.manager?.getAPIKey?.('openai')) return 'gpt-5.2';
-            if (window.CAVSettings?.manager?.getAPIKey?.('claude')) return 'claude-sonnet-4-5-20250929';
+            if (window.CAVSettings?.manager?.getAPIKey?.('claude')) return 'claude-sonnet-5-5';
             
             return null;
         }
@@ -1351,18 +1351,18 @@ Return JSON:
                 headers: {
                     'Content-Type': 'application/json',
                     'x-api-key': apiKey,
-                    'anthropic-version': '2023-06-01'
+                    'anthropic-version': '2023-06-01',
+                    'anthropic-dangerous-direct-browser-access': 'true'
                 },
-                body: JSON.stringify({
-                    model: 'claude-sonnet-4-5-20250929',
-                    max_tokens: 8192,
+                body: JSON.stringify(window.AIModels.buildClaudeRequest({
+                    model: 'claude-sonnet-5-5',
                     messages: [{ role: 'user', content: prompt }]
-                })
+                }))
             });
 
             if (!response.ok) throw new Error(`Claude error: ${response.status}`);
             const data = await response.json();
-            return this.parseJSON(data.content?.[0]?.text || '{}');
+            return this.parseJSON(window.AIModels.getClaudeText(data) || '{}');
         }
 
         // ============================================
