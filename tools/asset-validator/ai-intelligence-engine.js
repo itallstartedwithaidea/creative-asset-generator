@@ -3,7 +3,7 @@
  * Advanced Multi-AI Chained Analysis System
  * 
  * Architecture:
- * 1. GPT-5.2/GPT-4o: Visual extraction (raw data)
+ * 1. GPT-6.2 Sol: Visual extraction (raw data)
  * 2. SearchAPI: Contextual benchmarks & competitor research  
  * 3. Claude Opus 5.5: Strategic synthesis & recommendations
  * 
@@ -52,7 +52,7 @@
     }
 
     // ============================================
-    // VISUAL EXTRACTION PROMPTS (GPT-5.2)
+    // VISUAL EXTRACTION PROMPTS (GPT-6.2 Sol)
     // ============================================
     
     const VISUAL_EXTRACTION_PROMPT = `You are a visual forensics analyst. Extract ONLY observable facts from this creative asset.
@@ -329,7 +329,7 @@ CONSTRAINTS (FOLLOW STRICTLY):
         }
 
         // ============================================
-        // STEP 1: VISUAL EXTRACTION (GPT-5.2)
+        // STEP 1: VISUAL EXTRACTION (GPT-6.2 Sol)
         // ============================================
 
         async extractVisualData(imageBase64, contentType) {
@@ -344,7 +344,7 @@ CONSTRAINTS (FOLLOW STRICTLY):
                 result = await orchestrator.callOpenAI(VISUAL_EXTRACTION_PROMPT, { 
                     image: imageBase64,
                     temperature: 0.1, // Low temp for factual extraction
-                    model: 'gpt-5.2-2025-12-11' // Latest GPT-5.2 flagship model
+                    model: 'gpt-6.2-sol'
                 });
             } else if (orchestrator.isProviderAvailable('gemini')) {
                 result = await orchestrator.callGemini(VISUAL_EXTRACTION_PROMPT, { 
@@ -355,7 +355,7 @@ CONSTRAINTS (FOLLOW STRICTLY):
             }
 
             const extracted = this.parseJSON(result.content);
-            extracted._extractedBy = 'gpt-5.2-2025-12-11';
+            extracted._extractedBy = 'gpt-6.2-sol';
             extracted._extractedAt = new Date().toISOString();
             extracted._contentType = contentType;
             
@@ -469,7 +469,7 @@ CONSTRAINTS (FOLLOW STRICTLY):
 
 ## CONTEXT
 
-### Raw Visual Data (extracted by GPT-5.2, treat as factual):
+### Raw Visual Data (extracted by GPT-6.2 Sol, treat as factual):
 ${JSON.stringify(visualData, null, 2)}
 
 ### Market Research & Benchmarks:
@@ -627,7 +627,7 @@ Return ONLY valid JSON:
                 analysis.visualExtraction = await this.extractVisualData(imageBase64, contentType);
                 analysis.pipelineSteps.push({
                     step: 'visual_extraction',
-                    provider: 'gpt-5.2-2025-12-11',
+                    provider: 'gpt-6.2-sol',
                     duration: Date.now() - step1Start,
                     success: true
                 });
@@ -739,7 +739,7 @@ Return ONLY valid JSON:
         }
 
         // ============================================
-        // QUICK CLASSIFICATION (GPT-4o-mini)
+        // QUICK CLASSIFICATION (GPT-6 Luna)
         // ============================================
 
         async quickClassify(imageBase64) {
@@ -758,7 +758,7 @@ Return ONLY valid JSON:
             if (orchestrator?.isProviderAvailable('openai')) {
                 const result = await orchestrator.callOpenAI(prompt, {
                     image: imageBase64,
-                    model: 'gpt-5.4-mini', // Fast, efficient GPT-5 Mini model
+                    model: 'gpt-6-luna',
                     temperature: 0.2
                 });
                 return this.parseJSON(result.content);
@@ -897,7 +897,7 @@ Return JSON:
 
     console.log(`🧠 AI Intelligence Engine v${ENGINE_VERSION} loaded`);
     console.log('   Features: Chained Analysis, Content-Type Prompts, Version Tracking');
-    console.log('   Pipeline: GPT-5.2 → SearchAPI → Claude Opus 5.5');
+    console.log('   Pipeline: GPT-6.2 Sol → SearchAPI → Claude Opus 5.5');
 
 })();
 

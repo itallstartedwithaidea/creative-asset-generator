@@ -62,7 +62,7 @@ Leverage multiple AI providers to analyze creative effectiveness:
 - **Brand Compliance**: Verify logo placement, colors, and guidelines
 - **Performance Prediction**: Estimate engagement, CTR, and conversion potential
 
-The system orchestrates Claude, GPT-4, and Gemini to provide comprehensive analysis from multiple perspectives.
+The system orchestrates Claude, GPT-6, and Gemini to provide comprehensive analysis from multiple perspectives.
 
 ### Brand Kit Generator
 

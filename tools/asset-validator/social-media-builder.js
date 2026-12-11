@@ -1058,7 +1058,7 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
 
     // ==================== CALL AI ====================
     // Selected model for generation
-    let selectedModel = 'gemini-3-flash-preview';
+    let selectedModel = 'gemini-3.8-flash';
 
     function setModel(modelId) {
         selectedModel = modelId;
@@ -1068,7 +1068,7 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
     async function callAI(prompt) {
         // Use AIModelSelector if available for multi-model support
         if (window.AIModelSelector) {
-            const modelId = selectedModel || window.AIModelSelector.selectedModel || 'gemini-3-flash-preview';
+            const modelId = selectedModel || window.AIModelSelector.selectedModel || 'gemini-3.8-flash';
             console.log(`[SocialMedia] Using AIModelSelector with model: ${modelId}`);
             try {
                 const result = await window.AIModelSelector.callAI(prompt, { 
@@ -1167,7 +1167,7 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
         console.log('[SocialMedia] Using', provider, 'API');
 
         if (provider === 'gemini') {
-            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -1213,7 +1213,7 @@ Do NOT use excessive punctuation, all caps, or banned claims.`;
                     'Authorization': `Bearer ${apiKey}`
                 },
                 body: JSON.stringify(window.AIModels.buildOpenAIRequest({
-                    model: 'gpt-5.2',
+                    model: 'gpt-6.2-sol',
                     messages: [{ role: 'user', content: prompt }],
                     temperature: 0.8
                 }))

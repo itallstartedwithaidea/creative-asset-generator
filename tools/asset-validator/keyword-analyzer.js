@@ -2921,7 +2921,7 @@ Return JSON with YOUR ACTUAL COMPETITIVE ANALYSIS:
 
     async function callAI(prompt, options = {}) {
         // Use AIModelSelector if available for multi-model support
-        const selectedModel = options.model || state.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3-flash-preview';
+        const selectedModel = options.model || state.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3.8-flash';
         const maxTokens = options.maxTokens || 16384; // Increased for comprehensive responses
         const temperature = options.temperature || 0.3; // Lower for more consistent output
         
@@ -2946,8 +2946,8 @@ Return JSON with YOUR ACTUAL COMPETITIVE ANALYSIS:
 
         console.log('[KWA] Calling AI with prompt length:', prompt.length, 'maxTokens:', maxTokens);
 
-        // Try Gemini 3 Flash first, fallback to Gemini 3.5 Flash-Lite
-        const models = ['gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
+        // Try Gemini 3.8 Flash first, fallback to Gemini 3.5 Flash-Lite
+        const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
         let lastError = null;
 
         for (const model of models) {

@@ -11,7 +11,7 @@
  * - Side-by-side comparison viewer
  * 
  * Powered by:
- * - Gemini 3 Pro Image Preview (image manipulation)
+ * - Gemini 3 Pro Image (image manipulation)
  * - Gemini Omni (video generation)
  * - Google AI Studio APIs
  */
@@ -35,7 +35,7 @@
             IMAGE_EDIT: 'gemini-nano-banana-3',           // For image editing/outpainting
             IMAGE_GENERATE: 'gemini-3-pro-image', // For image generation
             VIDEO_GENERATE: 'gemini-omni-1.2-flash',    // For video from image
-            IMAGE_UNDERSTAND: 'gemini-3-flash-preview',   // For video to still
+            IMAGE_UNDERSTAND: 'gemini-3.8-flash',   // For video to still
         },
         
         // Default settings
@@ -772,7 +772,7 @@
                             <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">Supported Models:</h4>
                             <ul style="font-size: 0.85rem; color: #c4b5fd; list-style: none;">
                                 <li>✓ Gemini 3 Pro Image (Image editing)</li>
-                                <li>✓ Gemini 2.0 Flash (Image analysis)</li>
+                                <li>✓ Gemini 3.8 Flash (Image analysis)</li>
                                 <li>✓ Gemini Omni (Video generation)</li>
                             </ul>
                         </div>

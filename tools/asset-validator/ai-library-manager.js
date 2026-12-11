@@ -470,7 +470,7 @@ Respond in JSON format:
                 return '';
             };
 
-            // Try OpenAI first (GPT-5.2 / GPT-4o for best analysis)
+            // Try OpenAI first (GPT-6.2 Sol for best analysis)
             const openaiKey = getKey('openai');
             if (!result && openaiKey) {
                 try {
@@ -560,7 +560,7 @@ Respond in JSON format:
 
             try {
                 const response = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`,
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${key}`,
                     {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -594,7 +594,7 @@ Respond in JSON format:
                         'Authorization': `Bearer ${key}`
                     },
                     body: JSON.stringify(window.AIModels.buildOpenAIRequest({
-                        model: 'gpt-5.2',
+                        model: 'gpt-6.2-sol',
                         messages: [{ role: 'user', content: prompt }],
                         temperature: 0.2,
                         json: true

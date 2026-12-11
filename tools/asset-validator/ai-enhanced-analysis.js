@@ -6,7 +6,7 @@
  * Integrates multiple AI services for comprehensive creative analysis:
  * - Google Cloud Vision API (object detection, face detection, text extraction)
  * - Cloudinary AI (auto-tagging, quality analysis, color analysis)
- * - OpenAI GPT-4 Vision (creative analysis, hook scoring)
+ * - OpenAI GPT-6 Vision (creative analysis, hook scoring)
  * - Google Gemini (multimodal analysis)
  * - Claude Vision (detailed creative feedback)
  * 
@@ -442,7 +442,7 @@ Return as structured JSON with all scores and insights.`;
             if (geminiKey) {
                 try {
                     const response = await fetch(
-                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${geminiKey}`,
+                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${geminiKey}`,
                         {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },

@@ -15,7 +15,7 @@
 
     // Task routing configuration
     const TASK_ROUTING = {
-        // Visual Analysis Tasks → OpenAI GPT-4o
+        // Visual Analysis Tasks → OpenAI GPT-6.2 Sol
         'visual_analysis': { primary: 'openai', fallback: 'gemini', requiresVision: true },
         'element_detection': { primary: 'openai', fallback: 'gemini', requiresVision: true },
         'text_extraction': { primary: 'openai', fallback: 'gemini', requiresVision: true },
@@ -236,7 +236,7 @@
             }
 
             const modelConfig = window.CAVSettings?.getModelConfig() || {};
-            const userModel = options.mini ? 'gpt-5.4-mini' : (options.model || modelConfig.openaiVisionModel || 'gpt-5.2-2025-12-11');
+            const userModel = options.mini ? 'gpt-6-luna' : (options.model || modelConfig.openaiVisionModel || 'gpt-6.2-sol');
             const model = this.mapOpenAIModel(userModel);
             const temperature = options.temperature ?? modelConfig.analysisTemperature ?? 0.3;
             const maxTokens = options.maxTokens || modelConfig.maxTokens || 8192;
@@ -356,7 +356,7 @@
                 throw new Error('Gemini API key not configured');
             }
 
-            const model = options.model || 'gemini-3-flash-preview';
+            const model = options.model || 'gemini-3.8-flash';
             let url = `${API_ENDPOINTS.gemini}/${model}:generateContent?key=${apiKey}`;
 
             let contents;

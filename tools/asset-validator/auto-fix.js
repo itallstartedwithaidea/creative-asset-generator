@@ -185,7 +185,7 @@
                         targetAspect: issue.required,
                         method: 'outpaint', // outpaint, crop, smart_resize
                         estimatedTime: '15-30 seconds',
-                        aiModel: 'Gemini 3 Pro',
+                        aiModel: 'Gemini 4 Carbon',
                     };
 
                 case 'duration_short':

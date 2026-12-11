@@ -1302,9 +1302,9 @@
                 }
             }
 
-            // Use Gemini 2.0 Flash for analysis (it sees the image!)
+            // Use Gemini 3.8 Flash for analysis (it sees the image!)
             const response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                 {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -1346,7 +1346,7 @@ Respond in JSON format only:
                                 }
                             ]
                         }],
-                        generationConfig: { temperature: 0.3, maxOutputTokens: 800 }
+                        generationConfig: { temperature: 0.3, maxOutputTokens: 8192 }
                     })
                 }
             );
@@ -2079,7 +2079,7 @@ VALIDATION: Confirm scale_x equals scale_y. Confirm preservation_ratio at or abo
     // ============================================
 
     const AI_GENERATION_MODELS = {
-        // Nano Banana - Fast image generation (Gemini 2.5 Flash Image)
+        // Nano Banana - Fast image generation (Gemini 3.1 Flash Lite Image)
         nanoBanana: {
             name: 'Nano Banana (gemini-3.1-flash-lite-image)',
             endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent',
@@ -2095,10 +2095,10 @@ VALIDATION: Confirm scale_x equals scale_y. Confirm preservation_ratio at or abo
             supportsGrounding: true,
             supportsThinking: true
         },
-        // Gemini 3 Flash for analysis and image generation
+        // Gemini 3.8 Flash for analysis and image generation
         geminiFlash: {
-            name: 'Gemini 3 Flash',
-            endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent'
+            name: 'Gemini 3.8 Flash',
+            endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'
         },
         // Gemini Omni for video generation with native audio
         omni: {

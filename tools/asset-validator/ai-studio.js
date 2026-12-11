@@ -16,7 +16,7 @@
  * - Nano Banana (gemini-3.1-flash-lite-image) - Fast image generation
  * - Nano Banana Pro (gemini-3-pro-image) - Advanced 4K images with thinking
  * - Gemini Omni Flash (gemini-omni-1.2-flash) - Video with native audio
- * - Gemini 3 Flash (gemini-3-flash-preview) - Analysis and extraction
+ * - Gemini 3.8 Flash (gemini-3.8-flash) - Analysis and extraction
  * 
  * Features:
  * - Prompt input with system instructions
@@ -116,16 +116,16 @@
             resolutions: ['720p', '1080p'],
             aspectRatios: ['16:9', '9:16'],
         },
-        // Gemini 3 Flash - Analysis, extraction, and image generation
-        'gemini-3-flash-preview': {
-            name: 'Gemini 3 Flash',
-            subtitle: 'gemini-3-flash-preview',
+        // Gemini 3.8 Flash - Analysis, extraction, and image generation
+        'gemini-3.8-flash': {
+            name: 'Gemini 3.8 Flash',
+            subtitle: 'gemini-3.8-flash',
             description: 'Fast multimodal model for analysis, extraction, content understanding, and image generation.',
             capabilities: ['video_to_still', 'image_analysis', 'content_extraction', 'text_analysis', 'document_understanding', 'image_generation'],
             icon: '⚡',
             color: '#3b82f6',
             endpoints: {
-                analyze: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent',
+                analyze: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
             },
         },
     };
@@ -719,10 +719,10 @@
             }
 
             this.isGenerating = true;
-            const model = AI_MODELS['gemini-3-flash-preview'];
+            const model = AI_MODELS['gemini-3.8-flash'];
             const endpoint = model.endpoints.analyze;
             
-            console.log('🔍 Analyzing content with Gemini 3 Flash...');
+            console.log('🔍 Analyzing content with Gemini 3.8 Flash...');
             console.log('   Prompt:', prompt);
 
             try {
@@ -770,8 +770,8 @@
                 // Process the response
                 const processedResult = {
                     success: true,
-                    model: 'gemini-3-flash-preview',
-                    modelName: 'Gemini 3 Flash',
+                    model: 'gemini-3.8-flash',
+                    modelName: 'Gemini 3.8 Flash',
                     text: null,
                     images: [],
                     raw: result
@@ -789,8 +789,8 @@
                 // Log to history
                 this.addToHistory({
                     type: 'content_analysis',
-                    model: 'gemini-3-flash-preview',
-                    modelName: 'Gemini 3 Flash',
+                    model: 'gemini-3.8-flash',
+                    modelName: 'Gemini 3.8 Flash',
                     prompt,
                     settings: { ...this.settings },
                     result: processedResult,
@@ -2442,7 +2442,7 @@
             const selectedModel = studio.settings.selectedModel || 'gemini-3-pro-image';
             const isVideoModel = selectedModel.includes('omni');
             const isImageModel = selectedModel.includes('image') || selectedModel.includes('flash-image');
-            const isAnalysisModel = selectedModel === 'gemini-3-flash-preview';
+            const isAnalysisModel = selectedModel === 'gemini-3.8-flash';
             
             // Check for previously generated image (for image-to-video)
             const lastGeneratedImage = window.cavAIStudioLastImage || null;
@@ -3304,7 +3304,7 @@ Generate a professional, high-quality image based on this analysis.`;
     window.AI_MODELS = AI_MODELS;
 
     console.log('🤖 AI Studio Interface loaded - Version 3.0.0');
-    console.log('   Models: Nano Banana Pro, Gemini Omni, Gemini 3 Flash');
+    console.log('   Models: Nano Banana Pro, Gemini Omni, Gemini 3.8 Flash');
     console.log('   Features: Library picker, File upload, Landing page to image');
 
 })();

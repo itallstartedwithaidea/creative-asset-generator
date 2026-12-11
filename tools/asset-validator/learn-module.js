@@ -739,13 +739,13 @@ Return ONLY valid JSON:
                     
                     // Use Gemini for analysis (vision model for images)
                     const response = await fetch(
-                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                         {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
                                 contents: [{ parts }],
-                                generationConfig: { temperature: 0.3, maxOutputTokens: 4000 }
+                                generationConfig: { temperature: 0.3, maxOutputTokens: 8192 }
                             })
                         }
                     );
@@ -1016,7 +1016,7 @@ Return ONLY valid JSON:
 }`;
                     
                     const response = await fetch(
-                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                         {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
@@ -1027,7 +1027,7 @@ Return ONLY valid JSON:
                                         { inlineData: { mimeType, data: cleanBase64 } }
                                     ]
                                 }],
-                                generationConfig: { temperature: 0.3, maxOutputTokens: 2000 }
+                                generationConfig: { temperature: 0.3, maxOutputTokens: 8192 }
                             })
                         }
                     );
@@ -2016,7 +2016,7 @@ Return ONLY valid JSON:
                             <input type="checkbox" id="video-multi-model" checked style="accent-color: #22c55e; width: 18px; height: 18px;">
                             <div style="flex: 1;">
                                 <span style="color: #4ade80; font-size: 13px; font-weight: 600;">🧠 Multi-Model Deep Analysis</span>
-                                <span style="color: #86efac; font-size: 11px; display: block;">Gemini reads video → GPT-5.2/Claude adds strategic depth with real research</span>
+                                <span style="color: #86efac; font-size: 11px; display: block;">Gemini reads video → GPT-6.2 Sol/Claude adds strategic depth with real research</span>
                             </div>
                         </div>
                         

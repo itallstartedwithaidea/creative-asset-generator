@@ -130,7 +130,7 @@
         }
 
         // Selected AI model (user can choose)
-        selectedModel = 'gemini-3-flash-preview';
+        selectedModel = 'gemini-3.8-flash';
 
         setModel(modelId) {
             this.selectedModel = modelId;
@@ -138,7 +138,7 @@
         }
 
         getModel() {
-            return this.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3-flash-preview';
+            return this.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3.8-flash';
         }
 
         getAPIKey() {
@@ -178,7 +178,7 @@
             if (!apiKey) throw new Error('No AI API key configured. Go to Settings to add one.');
             
             const response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                 {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -324,7 +324,7 @@ Return as JSON array:
 ["refined item 1", "refined item 2", ...]`;
 
             const response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                 {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -390,7 +390,7 @@ Return JSON with ALL these fields (use null if not found):
 }`;
 
             const response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                 {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },

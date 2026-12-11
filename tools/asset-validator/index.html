@@ -1822,10 +1822,10 @@
     <!-- Settings Module - API key management + Super Admin Platform Settings -->
     <script src="settings-module.js?v=5.11.0"></script>
     
-    <!-- AI Orchestrator - Multi-AI task routing with GPT-5.2 & Claude 5.5 -->
+    <!-- AI Orchestrator - Multi-AI task routing with GPT-6.2 Sol & Claude 5.5 -->
     <script src="ai-orchestrator.js?v=5.11.0"></script>
     
-    <!-- AI Intelligence Engine - Chained Analysis Pipeline (GPT-5.2→SearchAPI→Claude 5.5) -->
+    <!-- AI Intelligence Engine - Chained Analysis Pipeline (GPT-6.2 Sol→SearchAPI→Claude 5.5) -->
     <script src="ai-intelligence-engine.js?v=5.11.0"></script>
     
     <!-- Analyze Module - Hook, CTA, Brand, Audio, Thumb-Stop, Predictions -->
@@ -5615,12 +5615,12 @@
                                             <div style="display: flex; justify-content: space-between; align-items: center;">
                                                 <h3 style="margin: 0; font-size: 1rem; color: #fff;">🤖 AI Strategy Assistant</h3>
                                                 <select id="ai-model-select" style="padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: #fff; font-size: 0.75rem; cursor: pointer;">
-                                                    <option value="gpt-5.2" selected>GPT-5.2 (Latest) 🚀</option>
-                                                    <option value="gpt-5.4-mini">GPT-5.4 mini (Fast)</option>
+                                                    <option value="gpt-6.2-sol" selected>GPT-6.2 Sol 🚀</option>
+                                                    <option value="gpt-6-luna">GPT-6 Luna (Fast)</option>
                                                     <option value="claude-sonnet">Claude Sonnet 5.5 🔥</option>
                                                     <option value="claude-opus">Claude Opus 5.5</option>
-                                                    <option value="gemini-3-flash">Gemini 3 Flash ⚡</option>
-                                                    <option value="gemini-3-pro">Gemini 3.1 Pro 🧠</option>
+                                                    <option value="gemini-3-flash">Gemini 3.8 Flash ⚡</option>
+                                                    <option value="gemini-3-pro">Gemini 4 Carbon 🧠</option>
                                                 </select>
                                             </div>
                                             <p style="margin: 0.25rem 0 0; font-size: 0.75rem; color: #6b7280;">Ask about ${company.name}'s creative strategy</p>
@@ -5852,9 +5852,8 @@ Return ONLY a JSON object with a "competitors" array containing 3 competitors:
                                                     'Authorization': 'Bearer ' + openaiKey
                                                 },
                                                 body: JSON.stringify({
-                                                    model: 'gpt-5.2',
+                                                    model: 'gpt-6.2-sol',
                                                     messages: [{ role: 'user', content: prompt }],
-                                                    temperature: 0.3,
                                                     response_format: { type: 'json_object' }
                                                 })
                                             });
@@ -5901,7 +5900,7 @@ Return ONLY a JSON object with a "competitors" array containing 3 competitors:
                             btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Auto-Detect with AI';
                         });
                         
-                        // Enrich Company Data Button - Uses OpenAI GPT-5.2 (Updated: 2026-01-19)
+                        // Enrich Company Data Button - Uses OpenAI GPT-6.2 Sol (Updated: 2026-01-19)
                         page.querySelector('#enrich-company-btn')?.addEventListener('click', async () => {
                             console.log('🔥 [Enrich] Button clicked - NEW CODE v2026-01-19-FIX2 max_completion_tokens');
                             const btn = page.querySelector('#enrich-company-btn');
@@ -5945,17 +5944,14 @@ Return ONLY a valid JSON object with this exact structure (no markdown, no expla
 
 Provide accurate, up-to-date information. If unknown, use "Unknown" or omit the field.`;
                                 
-                                console.log('[Enrich] Using OpenAI key:', openaiKey ? openaiKey.substring(0, 10) + '...' : 'NONE');
-                                
-                                // Build request body - GPT-5.x uses max_completion_tokens, older models use max_tokens
+                                // Build request body - GPT-6 takes max_completion_tokens and no temperature
                                 const requestBody = {
-                                    model: 'gpt-5.2',
+                                    model: 'gpt-6.2-sol',
                                     messages: [{ role: 'user', content: prompt }],
-                                    temperature: 0.3,
                                     response_format: { type: 'json_object' }
                                 };
-                                // GPT-5.x requires max_completion_tokens
-                                requestBody.max_completion_tokens = 2048;
+                                // Reasoning counts toward this limit
+                                requestBody.max_completion_tokens = 8192;
                                 
                                 console.log('[Enrich] Request body:', JSON.stringify(requestBody).substring(0, 200));
                                 
@@ -6040,7 +6036,7 @@ Provide accurate, up-to-date information. If unknown, use "Unknown" or omit the 
                             btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Enrich Data';
                         });
                         
-                        // Generate AI Strategy Button - Uses OpenAI GPT-5.2
+                        // Generate AI Strategy Button - Uses OpenAI GPT-6.2 Sol
                         page.querySelector('#generate-strategy-btn')?.addEventListener('click', async () => {
                             const btn = page.querySelector('#generate-strategy-btn');
                             btn.disabled = true;
@@ -6101,10 +6097,9 @@ Provide accurate, up-to-date information. If unknown, use "Unknown" or omit the 
                                         'Authorization': 'Bearer ' + openaiKey
                                     },
                                     body: JSON.stringify({
-                                        model: 'gpt-5.2',
+                                        model: 'gpt-6.2-sol',
                                         messages: [{ role: 'user', content: prompt }],
-                                        temperature: 0.7,
-                                        max_completion_tokens: 4096,
+                                        max_completion_tokens: 8192,
                                         response_format: { type: 'json_object' }
                                     })
                                 });
@@ -6198,7 +6193,7 @@ Provide accurate, up-to-date information. If unknown, use "Unknown" or omit the 
                             btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg> Generate AI Strategy';
                         });
                         
-                        // Fetch Industry Benchmarks Button - Uses OpenAI GPT-5.2
+                        // Fetch Industry Benchmarks Button - Uses OpenAI GPT-6.2 Sol
                         page.querySelector('#fetch-benchmarks-btn')?.addEventListener('click', async () => {
                             const btn = page.querySelector('#fetch-benchmarks-btn');
                             btn.disabled = true;
@@ -6241,10 +6236,9 @@ Provide accurate, realistic benchmarks.`;
                                         'Authorization': 'Bearer ' + openaiKey
                                     },
                                     body: JSON.stringify({
-                                        model: 'gpt-5.2',
+                                        model: 'gpt-6.2-sol',
                                         messages: [{ role: 'user', content: prompt }],
-                                        temperature: 0.3,
-                                        max_completion_tokens: 2048,
+                                        max_completion_tokens: 8192,
                                         response_format: { type: 'json_object' }
                                     })
                                 });
@@ -6313,12 +6307,12 @@ Provide accurate, realistic benchmarks.`;
                             
                             const selectedModel = modelSelect?.value || 'gemini';
                             const modelLabels = { 
-                                'gemini-3-flash': 'Gemini 3 Flash',
-                                'gemini-3-pro': 'Gemini 3.1 Pro',
+                                'gemini-3-flash': 'Gemini 3.8 Flash',
+                                'gemini-3-pro': 'Gemini 4 Carbon',
                                 'claude-sonnet': 'Claude Sonnet',
                                 'claude-opus': 'Claude Opus',
-                                'gpt-5.2': 'GPT-5.2',
-                                'gpt-5.4-mini': 'GPT-5.4 mini'
+                                'gpt-6.2-sol': 'GPT-6.2 Sol',
+                                'gpt-6-luna': 'GPT-6 Luna'
                             };
                             
                             // Save user message to history
@@ -6396,7 +6390,7 @@ Provide actionable, specific strategic advice. Use data points where available. 
                                     const data = await res.json();
                                     response = data.error?.message || window.AIModels.getClaudeText(data) || 'No response received';
                                 } 
-                                // OpenAI models (GPT-5.2, GPT-5.4 mini) - https://platform.openai.com/docs/models
+                                // OpenAI models (GPT-6.2 Sol, GPT-6 Luna) - https://platform.openai.com/docs/models
                                 else if (selectedModel.startsWith('gpt-') && openaiKey) {
                                     const openaiModel = window.AIModels.getOpenAIActualModelId(selectedModel);
                                     const res = await fetch('https://api.openai.com/v1/chat/completions', {
@@ -6414,13 +6408,13 @@ Provide actionable, specific strategic advice. Use data points where available. 
                                     const data = await res.json();
                                     response = data.choices?.[0]?.message?.content || data.error?.message || 'No response received';
                                 } 
-                                // Gemini models (3 Flash, 3.1 Pro) - https://ai.google.dev/gemini-api/docs/models
+                                // Gemini models (3.8 Flash, 4 Carbon) - https://ai.google.dev/gemini-api/docs/models
                                 else if (geminiKey) {
                                     const geminiModelMap = {
-                                        'gemini-3-flash': 'gemini-3-flash-preview',
-                                        'gemini-3-pro': 'gemini-3.1-pro-preview'
+                                        'gemini-3-flash': 'gemini-3.8-flash',
+                                        'gemini-3-pro': 'gemini-4-carbon'
                                     };
-                                    const geminiModel = geminiModelMap[selectedModel] || 'gemini-3-flash-preview';
+                                    const geminiModel = geminiModelMap[selectedModel] || 'gemini-3.8-flash';
                                     const res = await fetch(
                                         `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=` + geminiKey,
                                         {

@@ -52,7 +52,7 @@
 
         // Get the currently selected model
         getModel() {
-            return this.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3-flash-preview';
+            return this.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3.8-flash';
         }
 
         loadHistory() {
@@ -1175,7 +1175,7 @@ Return ONLY valid JSON:
             console.log(`[VideoAnalyzer] Making AI API call with ${images.length} images...`);
             
             try {
-                const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3-flash-preview';
+                const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3.8-flash';
                 
                 // Build parts array with text and images
                 const parts = [{ text: prompt }];

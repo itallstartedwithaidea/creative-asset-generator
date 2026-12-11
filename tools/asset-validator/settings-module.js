@@ -68,14 +68,14 @@
         version: SETTINGS_VERSION,
         apiKeys: {
             claude: { key: '', model: 'claude-sonnet-5-5', status: 'untested', lastTested: null },
-            openai: { key: '', orgId: '', model: 'gpt-5.2-2025-12-11', status: 'untested', lastTested: null },
+            openai: { key: '', orgId: '', model: 'gpt-6.2-sol', status: 'untested', lastTested: null },
             searchapi: { key: '', status: 'untested', lastTested: null },
-            gemini: { key: '', model: 'gemini-3-flash-preview', status: 'untested', lastTested: null },
+            gemini: { key: '', model: 'gemini-3.8-flash', status: 'untested', lastTested: null },
             googleVision: { key: '', status: 'untested', lastTested: null }
         },
         modelConfig: {
             claudeModel: 'claude-sonnet-5-5',
-            openaiVisionModel: 'gpt-5.2-2025-12-11',
+            openaiVisionModel: 'gpt-6.2-sol',
             analysisTemperature: 0.3,
             creativeTemperature: 0.7,
             maxTokens: 8192
@@ -1366,7 +1366,7 @@
                     method: 'POST',
                     headers,
                     body: JSON.stringify(window.AIModels.buildOpenAIRequest({
-                        model: 'gpt-5.4-mini',
+                        model: 'gpt-6-luna',
                         maxTokens: 1000,
                         messages: [{ role: 'user', content: 'Say "connected" in one word.' }]
                     }))
@@ -1432,7 +1432,7 @@
             }
 
             try {
-                const url = `${API_ENDPOINTS.gemini}/gemini-3-flash-preview:generateContent?key=${key}`;
+                const url = `${API_ENDPOINTS.gemini}/gemini-3.8-flash:generateContent?key=${key}`;
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -3443,14 +3443,14 @@
                         <div class="cav-config-item">
                             <label>OpenAI Vision Model</label>
                             <select id="config-openai-model">
-                                <option value="gpt-5.2" ${config.openaiVisionModel === 'gpt-5.2' ? 'selected' : ''}>
-                                    GPT-5.2 (Best quality)
+                                <option value="gpt-6.2-sol" ${config.openaiVisionModel === 'gpt-6.2-sol' ? 'selected' : ''}>
+                                    GPT-6.2 Sol (Best quality)
                                 </option>
-                                <option value="gpt-5.4-mini" ${config.openaiVisionModel === 'gpt-5.4-mini' ? 'selected' : ''}>
-                                    GPT-5.4 Mini (Faster)
+                                <option value="gpt-6-luna" ${config.openaiVisionModel === 'gpt-6-luna' ? 'selected' : ''}>
+                                    GPT-6 Luna (Faster)
                                 </option>
                             </select>
-                            <span class="cav-config-hint">GPT-5.2 for best visual analysis quality</span>
+                            <span class="cav-config-hint">GPT-6.2 Sol for best visual analysis quality</span>
                         </div>
                         
                         <div class="cav-config-item">
@@ -4037,7 +4037,7 @@
                                 </div>
                                 <div class="platform-admin-info">
                                     <h4 style="margin: 0; color: white;">OpenAI (Shareable)</h4>
-                                    <p style="margin: 4px 0 0; color: #94a3b8; font-size: 13px;">GPT-5.2 for allowed users</p>
+                                    <p style="margin: 4px 0 0; color: #94a3b8; font-size: 13px;">GPT-6.2 Sol for allowed users</p>
                                     <span style="font-size: 12px; color: ${sharedKeys.openai ? '#22c55e' : '#64748b'};">
                                         ${sharedKeys.openai ? '✓ Configured' : 'Not set'}
                                     </span>

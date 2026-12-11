@@ -18,7 +18,7 @@
  * ├──────────────────────────────────────────────────────────────┤
  * │ 3. ANALYSIS LAYER                                           │
  * │    - Whisper transcription (OpenAI/AssemblyAI)              │
- * │    - Vision analysis (Gemini/GPT-4V/Claude)                 │
+ * │    - Vision analysis (Gemini/GPT-6 /Claude)                 │
  * │    - OCR extraction                                         │
  * │    - Object/scene recognition                               │
  * ├──────────────────────────────────────────────────────────────┤
@@ -59,7 +59,7 @@
         // Whisper model
         whisperModel: 'whisper-1',
         // Vision model
-        visionModel: 'gemini-3-flash-preview'
+        visionModel: 'gemini-3.8-flash'
     };
 
     // ═══════════════════════════════════════════════════════════════════
@@ -763,7 +763,7 @@ Return as JSON:
                         contents: [{ parts }],
                         generationConfig: {
                             temperature: 0.3,
-                            maxOutputTokens: 2048,
+                            maxOutputTokens: 8192,
                             responseMimeType: 'application/json'
                         }
                     })
@@ -1154,7 +1154,7 @@ ${context}`;
         }
 
         async callAI(prompt, apiKey) {
-            const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3-flash-preview';
+            const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3.8-flash';
             
             const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${apiKey}`, {
                 method: 'POST',
@@ -1171,7 +1171,7 @@ ${context}`;
 
         async callChatAI(messages, apiKey) {
             // Use Gemini for chat
-            const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3-flash-preview';
+            const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3.8-flash';
             
             // Convert messages to Gemini format
             const contents = messages.map(m => ({
@@ -1184,7 +1184,7 @@ ${context}`;
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     contents,
-                    generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
+                    generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
                 })
             });
 

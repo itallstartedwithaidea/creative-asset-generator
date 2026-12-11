@@ -15,9 +15,9 @@
 
     const SELECTABLE_MODELS = {
         // Google Gemini Models
-        'gemini-3-flash-preview': {
-            id: 'gemini-3-flash-preview',
-            name: 'Gemini 3 Flash',
+        'gemini-3.8-flash': {
+            id: 'gemini-3.8-flash',
+            name: 'Gemini 3.8 Flash',
             provider: 'google',
             icon: '⚡',
             color: '#4285f4',
@@ -27,9 +27,9 @@
             capabilities: ['text', 'vision', 'analysis', 'code'],
             apiKeyRequired: 'gemini'
         },
-        'gemini-3.1-pro-preview': {
-            id: 'gemini-3.1-pro-preview',
-            name: 'Gemini 3.1 Pro',
+        'gemini-4-carbon': {
+            id: 'gemini-4-carbon',
+            name: 'Gemini 4 Carbon',
             provider: 'google',
             icon: '🧠',
             color: '#4285f4',
@@ -41,21 +41,21 @@
         },
 
         // OpenAI Models
-        'gpt-5.2': {
-            id: 'gpt-5.2',
-            name: 'GPT-5.2',
+        'gpt-6.2-sol': {
+            id: 'gpt-6.2-sol',
+            name: 'GPT-6.2 Sol',
             provider: 'openai',
             icon: '🤖',
             color: '#10a37f',
-            description: 'Flagship model for coding & agentic tasks',
+            description: 'Balances quality and cost',
             speed: 'Medium',
             quality: 'Highest',
             capabilities: ['text', 'vision', 'analysis', 'code', 'reasoning'],
             apiKeyRequired: 'openai'
         },
-        'gpt-5.4-mini': {
-            id: 'gpt-5.4-mini',
-            name: 'GPT-5.4 Mini',
+        'gpt-6-luna': {
+            id: 'gpt-6-luna',
+            name: 'GPT-6 Luna',
             provider: 'openai',
             icon: '⚡',
             color: '#10a37f',
@@ -115,7 +115,7 @@
                     return saved;
                 }
             } catch (e) {}
-            return 'gemini-3-flash-preview'; // Default
+            return 'gemini-3.8-flash'; // Default
         }
 
         // Save preference
@@ -129,7 +129,7 @@
 
         // Get current model
         getSelectedModel() {
-            return SELECTABLE_MODELS[this.selectedModel] || SELECTABLE_MODELS['gemini-3-flash-preview'];
+            return SELECTABLE_MODELS[this.selectedModel] || SELECTABLE_MODELS['gemini-3.8-flash'];
         }
 
         // Get all available models

@@ -3258,13 +3258,13 @@ Provide a helpful, actionable response focused on creative strategy and paid med
                 } else if (window.CAVSettings?.getAPIKey('gemini')) {
                     const apiKey = window.CAVSettings.getAPIKey('gemini');
                     const res = await fetch(
-                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                         {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
                                 contents: [{ parts: [{ text: contextPrompt }] }],
-                                generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
+                                generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
                             })
                         }
                     );
@@ -3508,7 +3508,7 @@ Respond ONLY with the JSON object, no additional text.`;
     
     async function runGeminiAnalysis(prompt, apiKey) {
         const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
             {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

@@ -178,7 +178,7 @@
             const analysisPrompt = this.buildComprehensivePrompt(serverData);
 
             // Get AI model configuration
-            const modelId = options.modelId || window.AIModels?.getGeminiModelId('pro') || 'gemini-3.1-pro-preview';
+            const modelId = options.modelId || window.AIModels?.getGeminiModelId('pro') || 'gemini-4-carbon';
             
             // Call AI for analysis
             let aiAnalysis;
@@ -187,7 +187,7 @@
             } catch (e) {
                 console.error('[VideoIntelligenceClient] Primary AI failed:', e);
                 // Try fallback model
-                aiAnalysis = await this.callAI(analysisPrompt, 'gemini-3-flash-preview');
+                aiAnalysis = await this.callAI(analysisPrompt, 'gemini-3.8-flash');
             }
 
             // Parse AI response
@@ -442,7 +442,7 @@ Be specific and reference actual content from the video. Use the transcript, com
             const apiKey = this.getAPIKey('gemini');
             if (!apiKey) throw new Error('No API key available');
 
-            const modelId = 'gemini-3-flash-preview';
+            const modelId = 'gemini-3.8-flash';
             const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${apiKey}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -450,7 +450,7 @@ Be specific and reference actual content from the video. Use the transcript, com
                     contents: [{ parts: [{ text: prompt }] }],
                     generationConfig: {
                         temperature: 0.7,
-                        maxOutputTokens: 4096
+                        maxOutputTokens: 8192
                         // No responseMimeType - returns plain text
                     }
                 })

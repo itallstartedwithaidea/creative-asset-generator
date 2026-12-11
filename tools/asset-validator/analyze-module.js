@@ -800,7 +800,7 @@ If no brand is detectable, return:
 {"brandName": "unknown", "confidence": "low"}`;
 
                 const response = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
                     {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -811,7 +811,7 @@ If no brand is detectable, return:
                                     { inlineData: { mimeType, data: cleanBase64 } }
                                 ]
                             }],
-                            generationConfig: { temperature: 0.2, maxOutputTokens: 500 }
+                            generationConfig: { temperature: 0.2, maxOutputTokens: 8192 }
                         })
                     }
                 );

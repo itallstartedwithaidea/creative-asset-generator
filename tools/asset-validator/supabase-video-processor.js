@@ -454,7 +454,7 @@
             }
             
             // Fallback to direct API call
-            const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3-flash-preview';
+            const modelId = window.AIModels?.getGeminiModelId('flash') || 'gemini-3.8-flash';
             
             try {
                 const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${apiKey}`, {

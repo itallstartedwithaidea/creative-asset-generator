@@ -13,7 +13,7 @@
  * 
  * NEW IN v2.2:
  * - Campaign context inputs for targeted analysis
- * - Multi-model pipeline: Gemini reads video → GPT-5.2/Claude adds strategic depth
+ * - Multi-model pipeline: Gemini reads video → GPT-6.2 Sol/Claude adds strategic depth
  * - Real industry benchmarks from web research
  * - Ad copy generation integration
  * - Competitor video comparison
@@ -104,7 +104,7 @@
         }
 
         getModel() {
-            return this.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3-flash-preview';
+            return this.selectedModel || window.AIModelSelector?.selectedModel || 'gemini-3.8-flash';
         }
 
         // ============================================
@@ -230,10 +230,10 @@
                     analysis.extraction.confidence = 'LOW';
                 }
                 
-                // Step 5: If multi-model enabled, enhance with GPT-5.2 or Claude for deeper strategy
+                // Step 5: If multi-model enabled, enhance with GPT-6.2 Sol or Claude for deeper strategy
                 let strategicEnhancement = {};
                 if (options.useMultiModel !== false && geminiAnalysis.contentAccessible !== false) {
-                    this.updateProgress('Enhancing with strategic AI analysis (GPT-5.2/Claude)...', 60);
+                    this.updateProgress('Enhancing with strategic AI analysis (GPT-6.2 Sol/Claude)...', 60);
                     strategicEnhancement = await this.runStrategicEnhancement(geminiAnalysis, options.campaignContext);
                 }
                 
@@ -591,7 +591,7 @@ Return JSON:
         }
 
         async callGeminiWithFrames(prompt, frames, apiKey) {
-            const modelId = window.AIModels?.getGeminiModelId?.('flash') || 'gemini-3-flash-preview';
+            const modelId = window.AIModels?.getGeminiModelId?.('flash') || 'gemini-3.8-flash';
             const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${apiKey}`;
 
             const parts = [{ text: prompt }];
@@ -638,7 +638,7 @@ Return JSON:
                     contents: [{ parts }],
                     generationConfig: {
                         temperature: 0.3,
-                        maxOutputTokens: 4096,
+                        maxOutputTokens: 8192,
                         responseMimeType: 'application/json'
                     }
                 })
@@ -1167,7 +1167,7 @@ REMEMBER: All values must reflect YOUR ACTUAL ANALYSIS of this specific video. B
         }
 
         // ============================================
-        // STRATEGIC ENHANCEMENT (GPT-5.2/Claude)
+        // STRATEGIC ENHANCEMENT (GPT-6.2 Sol/Claude)
         // ============================================
 
         async runStrategicEnhancement(geminiAnalysis, campaignContext) {
@@ -1290,13 +1290,13 @@ Return JSON:
         }
 
         getEnhancementModel() {
-            // Check for available secondary models (prefer GPT-5.2 or Claude)
-            if (window.AIModelSelector?.hasAPIKey?.('gpt-5.2')) return 'gpt-5.2';
+            // Check for available secondary models (prefer GPT-6.2 Sol or Claude)
+            if (window.AIModelSelector?.hasAPIKey?.('gpt-6.2-sol')) return 'gpt-6.2-sol';
             if (window.AIModelSelector?.hasAPIKey?.('claude-opus-5-5')) return 'claude-opus-5-5';
             if (window.AIModelSelector?.hasAPIKey?.('claude-sonnet-5-5')) return 'claude-sonnet-5-5';
             
             // Check via CAVSettings
-            if (window.CAVSettings?.manager?.getAPIKey?.('openai')) return 'gpt-5.2';
+            if (window.CAVSettings?.manager?.getAPIKey?.('openai')) return 'gpt-6.2-sol';
             if (window.CAVSettings?.manager?.getAPIKey?.('claude')) return 'claude-sonnet-5-5';
             
             return null;
@@ -1329,7 +1329,7 @@ Return JSON:
                     'Authorization': `Bearer ${apiKey}`
                 },
                 body: JSON.stringify({
-                    model: 'gpt-5.2',
+                    model: 'gpt-6.2-sol',
                     messages: [{ role: 'user', content: prompt }],
                     max_completion_tokens: 8192,
                     response_format: { type: 'json_object' }
@@ -1869,7 +1869,7 @@ REMEMBER: All values must reflect YOUR ACTUAL ANALYSIS of this specific video. D
                 throw new Error('No API key configured. Go to Settings > API Keys.');
             }
 
-            const modelId = window.AIModels?.getGeminiModelId?.('flash') || 'gemini-3-flash-preview';
+            const modelId = window.AIModels?.getGeminiModelId?.('flash') || 'gemini-3.8-flash';
             console.log(`[AdvancedVideoAnalyzer] Using Gemini model: ${modelId}`);
             
             const response = await fetch(

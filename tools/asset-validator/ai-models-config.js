@@ -1,11 +1,11 @@
 /**
  * AI Models Configuration
  * Centralized configuration for all AI models used across the Creative Asset Validator
- * Version: 1.1.0 - December 10, 2026
+ * Version: 1.2.0 - December 10, 2026
  * 
  * Updated with latest model IDs from official documentation:
- * - Gemini 3: https://ai.google.dev/gemini-api/docs (Jan 2026)
- * - GPT-5.2: OpenAI API Reference (Dec 2025)
+ * - Gemini: https://ai.google.dev/gemini-api/docs
+ * - GPT-6: https://developers.openai.com/api/docs/models
  * - Gemini Omni (video): https://ai.google.dev/gemini-api/docs/omni
  * - Claude: Anthropic API Reference
  * 
@@ -15,7 +15,7 @@
 (function() {
     'use strict';
 
-    const VERSION = '1.1.0';
+    const VERSION = '1.2.0';
 
     // ============================================
     // LATEST AI MODELS CONFIGURATION
@@ -25,44 +25,41 @@
     const AIModels = {
 
         // ============================================
-        // GOOGLE GEMINI 3 MODELS
+        // GOOGLE GEMINI MODELS
         // Docs: https://ai.google.dev/gemini-api/docs
-        // Knowledge Cutoff: January 2025
-        // Context Window: 1M input / 64k output
+        // Context Window: 1M input / 65,536 output
         // ============================================
         gemini: {
-            // Gemini 3 Pro - Most capable for complex tasks
+            // Gemini 4 Carbon - Most capable for complex tasks
             pro: {
-                id: 'gemini-3.1-pro-preview',
-                name: 'Gemini 3.1 Pro',
-                subtitle: 'gemini-3.1-pro-preview',
+                id: 'gemini-4-carbon',
+                name: 'Gemini 4 Carbon',
+                subtitle: 'gemini-4-carbon',
                 description: 'Most intelligent model for complex tasks requiring broad world knowledge and advanced reasoning',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:generateContent',
                 maxInputTokens: 1000000,
                 maxOutputTokens: 64000,
-                knowledgeCutoff: 'January 2025',
-                pricing: { input: 2, output: 12 }, // per 1M tokens
+                pricing: { input: 4, output: 20 }, // per 1M tokens
                 capabilities: ['text', 'analysis', 'json', 'code', 'reasoning', 'vision', 'thinking'],
-                thinkingLevels: ['low', 'high'],
-                defaultThinking: 'high',
+                thinkingLevels: ['low', 'medium', 'high'],
+                defaultThinking: 'medium',
                 icon: '🧠',
                 color: '#4285f4'
             },
             
-            // Gemini 3 Flash - Pro-level intelligence at Flash speed
+            // Gemini 3.8 Flash - Pro-level intelligence at Flash speed
             flash: {
-                id: 'gemini-3-flash-preview',
-                name: 'Gemini 3 Flash',
-                subtitle: 'gemini-3-flash-preview',
+                id: 'gemini-3.8-flash',
+                name: 'Gemini 3.8 Flash',
+                subtitle: 'gemini-3.8-flash',
                 description: 'Pro-level intelligence at the speed and pricing of Flash',
-                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
                 maxInputTokens: 1000000,
                 maxOutputTokens: 64000,
-                knowledgeCutoff: 'January 2025',
-                pricing: { input: 0.5, output: 3 }, // per 1M tokens
+                pricing: { input: 0.75, output: 3.75 }, // per 1M tokens, doubles on Jan 1, 2027
                 capabilities: ['text', 'analysis', 'json', 'code', 'reasoning', 'vision', 'thinking'],
-                thinkingLevels: ['minimal', 'low', 'medium', 'high'],
-                defaultThinking: 'high',
+                thinkingLevels: ['low', 'medium', 'high'],
+                defaultThinking: 'medium',
                 icon: '⚡',
                 color: '#4285f4'
             },
@@ -85,7 +82,7 @@
         // Docs: https://ai.google.dev/gemini-api/docs/imagen
         // ============================================
         imagen: {
-            // Nano Banana - Fast image generation (Gemini 2.5 Flash Image)
+            // Nano Banana - Fast image generation (Gemini 3.1 Flash Lite Image)
             nanoBanana: {
                 id: 'gemini-3.1-flash-lite-image',
                 name: 'Nano Banana',
@@ -196,37 +193,36 @@
         },
 
         // ============================================
-        // OPENAI GPT-5 MODELS
+        // OPENAI GPT-6 MODELS
         // Docs: https://platform.openai.com/docs/models
-        // GPT-5.2 Knowledge Cutoff: August 31, 2025
         // ============================================
         openai: {
-            // GPT-5.2 - Flagship model for coding and agentic tasks
-            gpt52: {
-                id: 'gpt-5.2',
-                snapshotId: 'gpt-5.2-2025-12-11',
-                name: 'GPT-5.2',
-                subtitle: 'gpt-5.2-2025-12-11',
-                description: 'Flagship model for coding and agentic tasks across industries. Highest reasoning capability.',
+            // GPT-6.2 Sol - everyday work
+            sol: {
+                id: 'gpt-6.2-sol',
+                snapshotId: 'gpt-6.2-sol',
+                name: 'GPT-6.2 Sol',
+                subtitle: 'gpt-6.2-sol',
+                description: 'OpenAI model for everyday work. Balances quality and cost.',
                 endpoint: 'https://api.openai.com/v1/chat/completions',
-                maxInputTokens: 400000,
+                maxInputTokens: 1050000,
                 maxOutputTokens: 128000,
-                knowledgeCutoff: 'August 31, 2025',
-                pricing: { input: 1.75, cachedInput: 0.175, output: 14 }, // per 1M tokens
-                capabilities: ['text', 'analysis', 'vision', 'code', 'reasoning', 'function-calling', 'structured-outputs'],
-                reasoningEffort: ['none', 'low', 'medium', 'high', 'xhigh'],
+                knowledgeCutoff: 'June 1, 2026',
+                pricing: { input: 2, output: 10 }, // per 1M tokens
+                capabilities: ['text', 'analysis', 'vision', 'code', 'reasoning', 'structured-outputs'],
+                reasoningEffort: ['low', 'medium', 'high', 'xhigh', 'max'],
                 icon: '🤖',
                 color: '#10a37f'
             },
 
-            // GPT-5.4 Mini - Fast and cost-effective
-            gpt5Mini: {
-                id: 'gpt-5.4-mini',
-                name: 'GPT-5.4 Mini',
-                subtitle: 'gpt-5.4-mini',
+            // GPT-6 Luna - Fast and cost-effective
+            luna: {
+                id: 'gpt-6-luna',
+                name: 'GPT-6 Luna',
+                subtitle: 'gpt-6-luna',
                 description: 'Fast and cost-effective for simpler tasks',
                 endpoint: 'https://api.openai.com/v1/chat/completions',
-                maxOutputTokens: 32000,
+                maxOutputTokens: 128000,
                 capabilities: ['text', 'analysis', 'code'],
                 icon: '⚡',
                 color: '#10a37f'
@@ -344,12 +340,12 @@
      */
     function getModelForTask(task) {
         const taskModels = {
-            // Text/Analysis tasks - Use Gemini 3 Flash (fast) or Pro (complex)
+            // Text/Analysis tasks - Use Gemini Flash (fast) or Carbon (complex)
             'analysis': AIModels.gemini.flash,
             'text-generation': AIModels.gemini.flash,
             'json-extraction': AIModels.gemini.flash,
             'complex-reasoning': AIModels.gemini.pro,
-            'code-generation': AIModels.openai.gpt52,
+            'code-generation': AIModels.openai.sol,
             
             // Image tasks - Use Nano Banana Pro for highest quality
             'image-generation': AIModels.imagen.nanoBananaPro,
@@ -362,7 +358,7 @@
             'video-analysis': AIModels.gemini.flash,
             
             // Vision/Multimodal
-            'vision': AIModels.openai.gpt52,
+            'vision': AIModels.openai.sol,
             'multimodal': AIModels.gemini.pro,
             
             // Cloud services
@@ -411,8 +407,8 @@
     /**
      * Get OpenAI model configuration
      */
-    function getOpenAIModel(tier = 'gpt52') {
-        return AIModels.openai[tier] || AIModels.openai.gpt52;
+    function getOpenAIModel(tier = 'sol') {
+        return AIModels.openai[tier] || AIModels.openai.sol;
     }
 
     /**
@@ -424,14 +420,19 @@
         'claude-sonnet-4-5-20250929': 'claude-sonnet-5-5',
         'claude-opus-4-5-20250929': 'claude-opus-5-5',
         'claude-haiku-4-20250929': 'claude-haiku-5-5',
-        'gpt-5': 'gpt-5.2',
-        'gpt-5-mini': 'gpt-5.4-mini',
-        'gpt-4.1': 'gpt-5.4-mini',
-        'gpt-4o': 'gpt-5.4-mini',
-        'gpt-4o-mini': 'gpt-5.4-mini',
-        'gpt-4-turbo': 'gpt-5.2',
-        'gpt-4': 'gpt-5.2',
-        'gemini-3-pro-preview': 'gemini-3.1-pro-preview',
+        'gpt-5.2': 'gpt-6.2-sol',
+        'gpt-5.2-2025-12-11': 'gpt-6.2-sol',
+        'gpt-5': 'gpt-6.2-sol',
+        'gpt-4-turbo': 'gpt-6.2-sol',
+        'gpt-4': 'gpt-6.2-sol',
+        'gpt-5.4-mini': 'gpt-6-luna',
+        'gpt-5-mini': 'gpt-6-luna',
+        'gpt-4.1': 'gpt-6-luna',
+        'gpt-4o': 'gpt-6-luna',
+        'gpt-4o-mini': 'gpt-6-luna',
+        'gemini-3-flash-preview': 'gemini-3.8-flash',
+        'gemini-3.1-pro-preview': 'gemini-4-carbon',
+        'gemini-3-pro-preview': 'gemini-4-carbon',
         'gemini-3-pro-image-preview': 'gemini-3-pro-image',
         'gemini-2.5-flash-image': 'gemini-3.1-flash-lite-image',
         'gemini-2.0-flash-exp': 'gemini-3.5-flash-lite',
@@ -446,7 +447,7 @@
 
     function getOpenAIActualModelId(requestedModel) {
         const modelId = resolveModelId(requestedModel);
-        return modelId?.startsWith('gpt-') ? modelId : 'gpt-5.2';
+        return modelId?.startsWith('gpt-') ? modelId : 'gpt-6.2-sol';
     }
 
     /**
@@ -472,15 +473,15 @@
     }
 
     /**
-     * OpenAI chat request body. Only GPT-5.2 still takes `temperature`.
+     * OpenAI chat request body. GPT-6 models take no `temperature`, and reasoning
+     * counts toward max_completion_tokens.
      */
-    function buildOpenAIRequest({ model, messages, maxTokens = 8192, temperature, json = false }) {
+    function buildOpenAIRequest({ model, messages, maxTokens = 8192, json = false }) {
         const modelId = getOpenAIActualModelId(model);
         return {
             model: modelId,
             messages,
-            max_completion_tokens: maxTokens,
-            ...(temperature != null && modelId.startsWith('gpt-5.2') ? { temperature } : {}),
+            max_completion_tokens: Math.max(maxTokens, 8192),
             ...(json ? { response_format: { type: 'json_object' } } : {})
         };
     }
@@ -614,8 +615,8 @@
 
         // Quick access to models
         gemini: {
-            pro: AIModels.gemini.pro,           // gemini-3.1-pro-preview
-            flash: AIModels.gemini.flash,       // gemini-3-flash-preview
+            pro: AIModels.gemini.pro,           // gemini-4-carbon
+            flash: AIModels.gemini.flash,       // gemini-3.8-flash
             flashLite: AIModels.gemini.flashLite
         },
         imagen: {
@@ -632,8 +633,8 @@
             haiku: AIModels.claude.haiku         // claude-haiku-5-5
         },
         openai: {
-            gpt52: AIModels.openai.gpt52,        // gpt-5.2-2025-12-11
-            gpt5Mini: AIModels.openai.gpt5Mini
+            sol: AIModels.openai.sol,        // gpt-6.2-sol
+            luna: AIModels.openai.luna
         },
         cloudinary: AIModels.cloudinary,
         googleVision: AIModels.googleVision
@@ -641,10 +642,10 @@
 
     console.log(`🤖 AI Models Config loaded - v${VERSION}`);
     console.log('📊 Available Models:');
-    console.log('   Gemini 3:', AIModels.gemini.pro.id, '|', AIModels.gemini.flash.id);
+    console.log('   Gemini:', AIModels.gemini.pro.id, '|', AIModels.gemini.flash.id);
     console.log('   Imagen:', AIModels.imagen.nanoBananaPro.id);
     console.log('   Video:', AIModels.video.omni.id);
     console.log('   Claude:', AIModels.claude.opus.id);
-    console.log('   OpenAI:', AIModels.openai.gpt52.id);
+    console.log('   OpenAI:', AIModels.openai.sol.id);
 
 })();
